@@ -20,10 +20,12 @@ included, stays as exported. Variants:
   fp32   the exports, sharded
   w16    checkpoint tensors stored as f16, fp32 graphs
   w8     DiT checkpoint tensors stored as i8, the vocoder's as f16, fp32 graphs
-  fp16   DiT graphs converted to fp16 compute, keeping fp32 for the time embedding, the table readers and the
-         CFG/ODE tail; the vocoder fp32 with f16 storage
-  q8/q4  DiT Gemm nodes rewritten as MatMul + Add, then MatMulNBits (8-bit block 128, 4-bit block 32,
+  fp16   the DiT step graph converted to fp16 compute, keeping fp32 for the time embedding, the table readers
+         and the CFG/ODE tail; the text graph and the vocoder fp32 with f16 storage (in fp16, the text graph's
+         GRN norm over the sequence overflows above n of about 2100: plan 05 step 4)
+  q8/q4  DiT Gemm nodes rewritten as MatMul + Add, then MatMulNBits (8 or 4 bits, blocks of 32,
          asymmetric, accuracy_level unset, fp32 activations); other checkpoint tensors f16
+         (8-bit blocks of 128 ran about 3 times slower in ORT Web: plan 05 step 4)
 """
 
 from __future__ import annotations
@@ -71,7 +73,7 @@ SOURCES = {
 }
 OUT = REPO / "build/webgpu/variants"
 VARIANTS = ["fp32", "w16", "w8", "fp16", "q8", "q4"]
-QUANT = {"q8": (8, 128), "q4": (4, 32)}
+QUANT = {"q8": (8, 32), "q4": (4, 32)}
 SHARD_BYTES = 64 << 20
 ALIGN = 4096  # as the exporter aligns large tensors
 INLINE_BYTES = 1024  # smaller initializers stay in the graph, unapproximated
@@ -425,7 +427,8 @@ def build(variant: str, idx: dict[tuple[tuple[int, ...], bytes], Match]) -> dict
         model = onnx.load(str(src), load_external_data=True)
         dit = key != "vocos"
         replaced: dict[str, str] = {}
-        if variant == "fp16" and dit:
+        fp16_compute = variant == "fp16" and key == "step"
+        if fp16_compute:
             notes[f"{key}.fp32Nodes"] = len(fp32_nodes(key, model))
             model = to_fp16(key, model)
         elif variant in QUANT and dit:
@@ -441,7 +444,7 @@ def build(variant: str, idx: dict[tuple[tuple[int, ...], bytes], Match]) -> dict
                     approx[f"{m.owner}:{m.name}"] = np.ascontiguousarray(w.T if m.transposed else w)
         matches = match(model, idx)
         stored = "f32" if variant == "fp32" else "i8" if variant == "w8" and dit else "f16"
-        dtypes = {name: stored for name in matches} if variant != "fp16" or not dit else {}
+        dtypes = {} if fp16_compute else {name: stored for name in matches}
         graphs[key] = save(model, out, key, dtypes)
         if variant not in ("fp32", "fp16") or not dit:
             for entry in (t for s in graphs[key]["shards"] for t in s["tensors"]):

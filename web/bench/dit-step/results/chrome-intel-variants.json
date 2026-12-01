@@ -1,0 +1,409 @@
+{
+  "channel": "chrome",
+  "gpuFlag": "intel",
+  "browserVersion": "158.0.8127.38",
+  "results": [
+    {
+      "graph": "fp32",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 4656,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 2208,
+          "singleMs": {
+            "median": 1143,
+            "min": 1136.6,
+            "max": 1157.5
+          },
+          "chainMs": {
+            "median": 9138.9,
+            "min": 9138.9,
+            "max": 9138.9
+          },
+          "perStepInChainMs": 1142.4,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2683,
+          "singleMs": {
+            "median": 2645.2,
+            "min": 2635.4,
+            "max": 2689
+          },
+          "chainMs": {
+            "median": 21137.5,
+            "min": 21137.5,
+            "max": 21137.5
+          },
+          "perStepInChainMs": 2642.2,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 7091,
+          "singleMs": {
+            "median": 6918.1,
+            "min": 6866.4,
+            "max": 6953.1
+          },
+          "chainMs": {
+            "median": 55588.7,
+            "min": 55588.7,
+            "max": 55588.7
+          },
+          "perStepInChainMs": 6948.6,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "fp32",
+      "pageErrors": []
+    },
+    {
+      "graph": "w16",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 4501,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 1619,
+          "singleMs": {
+            "median": 1156.7,
+            "min": 1148.8,
+            "max": 1160.4
+          },
+          "chainMs": {
+            "median": 9273.2,
+            "min": 9273.2,
+            "max": 9273.2
+          },
+          "perStepInChainMs": 1159.2,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2663,
+          "singleMs": {
+            "median": 2711.9,
+            "min": 2654.4,
+            "max": 2725.8
+          },
+          "chainMs": {
+            "median": 21409.6,
+            "min": 21409.6,
+            "max": 21409.6
+          },
+          "perStepInChainMs": 2676.2,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 7107,
+          "singleMs": {
+            "median": 7065.9,
+            "min": 6894,
+            "max": 7145.7
+          },
+          "chainMs": {
+            "median": 56384,
+            "min": 56384,
+            "max": 56384
+          },
+          "perStepInChainMs": 7048,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "w16",
+      "pageErrors": []
+    },
+    {
+      "graph": "w8",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 3619,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 1690,
+          "singleMs": {
+            "median": 1170.8,
+            "min": 1165.6,
+            "max": 1177.4
+          },
+          "chainMs": {
+            "median": 9351.3,
+            "min": 9351.3,
+            "max": 9351.3
+          },
+          "perStepInChainMs": 1168.9,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2732,
+          "singleMs": {
+            "median": 2707.3,
+            "min": 2691.9,
+            "max": 2718.5
+          },
+          "chainMs": {
+            "median": 21496.8,
+            "min": 21496.8,
+            "max": 21496.8
+          },
+          "perStepInChainMs": 2687.1,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 6980,
+          "singleMs": {
+            "median": 7056,
+            "min": 6998.9,
+            "max": 7101.3
+          },
+          "chainMs": {
+            "median": 56471.6,
+            "min": 56471.6,
+            "max": 56471.6
+          },
+          "perStepInChainMs": 7059,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "w8",
+      "pageErrors": []
+    },
+    {
+      "graph": "fp16",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 8888,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 2236,
+          "singleMs": {
+            "median": 869.3,
+            "min": 861.6,
+            "max": 873.5
+          },
+          "chainMs": {
+            "median": 6905,
+            "min": 6905,
+            "max": 6905
+          },
+          "perStepInChainMs": 863.1,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2159,
+          "singleMs": {
+            "median": 2129.2,
+            "min": 2126.6,
+            "max": 2146.1
+          },
+          "chainMs": {
+            "median": 17129,
+            "min": 17129,
+            "max": 17129
+          },
+          "perStepInChainMs": 2141.1,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 6011,
+          "singleMs": {
+            "median": 5972.6,
+            "min": 5878.2,
+            "max": 6096.9
+          },
+          "chainMs": {
+            "median": 47909.4,
+            "min": 47909.4,
+            "max": 47909.4
+          },
+          "perStepInChainMs": 5988.7,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "fp16",
+      "pageErrors": []
+    },
+    {
+      "graph": "q4",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 1839,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 1382,
+          "singleMs": {
+            "median": 1186.6,
+            "min": 1181.3,
+            "max": 1189.4
+          },
+          "chainMs": {
+            "median": 9647.6,
+            "min": 9647.6,
+            "max": 9647.6
+          },
+          "perStepInChainMs": 1206,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2791,
+          "singleMs": {
+            "median": 3079.9,
+            "min": 2792,
+            "max": 3536.7
+          },
+          "chainMs": {
+            "median": 22876.5,
+            "min": 22876.5,
+            "max": 22876.5
+          },
+          "perStepInChainMs": 2859.6,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 7728,
+          "singleMs": {
+            "median": 7492,
+            "min": 7221.8,
+            "max": 7648.2
+          },
+          "chainMs": {
+            "median": 58027.4,
+            "min": 58027.4,
+            "max": 58027.4
+          },
+          "perStepInChainMs": 7253.4,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "q4",
+      "pageErrors": []
+    },
+    {
+      "graph": "q8",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "intel",
+        "architecture": "xe-3lpg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 1523,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 1373,
+          "singleMs": {
+            "median": 1206.6,
+            "min": 1191.5,
+            "max": 1244.8
+          },
+          "chainMs": {
+            "median": 9616.7,
+            "min": 9616.7,
+            "max": 9616.7
+          },
+          "perStepInChainMs": 1202.1,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 2788,
+          "singleMs": {
+            "median": 2782.3,
+            "min": 2762.7,
+            "max": 2819.4
+          },
+          "chainMs": {
+            "median": 21970.1,
+            "min": 21970.1,
+            "max": 21970.1
+          },
+          "perStepInChainMs": 2746.3,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 7132,
+          "singleMs": {
+            "median": 7213.5,
+            "min": 7061.1,
+            "max": 7297.5
+          },
+          "chainMs": {
+            "median": 57745.6,
+            "min": 57745.6,
+            "max": 57745.6
+          },
+          "perStepInChainMs": 7218.2,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "q8",
+      "pageErrors": []
+    }
+  ]
+}

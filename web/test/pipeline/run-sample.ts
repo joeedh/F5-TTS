@@ -8,9 +8,10 @@ import { finishChunk, stepCond } from "../../src/pipeline/cond";
 import { TorchGenerator } from "../../src/pipeline/noise";
 import { timeGrid } from "../../src/pipeline/plan";
 import { sampleChunk, TensorLedger } from "../../src/pipeline/sample";
-import { compare, httpReader, loadCase, loadTolerances, metrics, report, xNextGolden } from "../parity";
+import { compare, loadCase, loadTolerances, metrics, report, xNextGolden } from "../parity";
+import { ditOptions, readers, type VariantRun } from "../parity/variant";
 
-export interface SampleRunOptions {
+export interface SampleRunOptions extends VariantRun {
   caseName: string;
   modelBase: string;
   stepFile?: string;
@@ -22,15 +23,17 @@ export interface SampleRunOptions {
 const pad2 = (s: number) => String(s).padStart(2, "0");
 
 export async function runSample(options: SampleRunOptions) {
-  const read = httpReader("/testdata/webgpu");
-  const golden = await loadCase(read, options.caseName);
-  const tolerances = await loadTolerances(read);
+  const read = readers(options);
+  const golden = await loadCase(read.golden, options.caseName);
+  const tolerances = await loadTolerances(read.tolerances);
   const s = golden.manifest.settings as { cfg_strength: number; nfe_step: number; sway_sampling_coef: number | null };
   const tLoad = performance.now();
-  const dit = await DiT.create({
-    textUrl: `${options.modelBase}text.onnx`,
-    stepUrl: `${options.modelBase}${options.stepFile ?? "step_mha.onnx"}`,
-  });
+  const dit = await DiT.create(
+    await ditOptions(options, {
+      textUrl: `${options.modelBase}text.onnx`,
+      stepUrl: `${options.modelBase}${options.stepFile ?? "step_mha.onnx"}`,
+    }),
+  );
   const loadMs = Math.round(performance.now() - tLoad);
   const device = await ort.env.webgpu.device;
   const gpuErrors: string[] = [];

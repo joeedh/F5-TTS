@@ -2,8 +2,10 @@
 // Usage (from web/): node bench/dit-step/run.mjs --gpu nvidia|intel [--channel chrome|msedge] [--only name]
 // Needs the exports in build/webgpu/dit/base/: step_mha.onnx, step_mha_n{1024,2048}.onnx and
 // step_n{1024,2048}.onnx (tools/webgpu/export_dit.py --model base [--attention mha] --static-n 1024). Each
-// configuration runs in a new page. Writes results/<channel>-<gpu>.json.
-import { mkdirSync, writeFileSync } from "node:fs";
+// configuration runs in a new page. Writes results/<channel>-<gpu>.json. Plan 05 step 4:
+//   node bench/dit-step/run.mjs --gpu nvidia --variants fp32,w16 [--n 1024,2048,4096]   # fewer runs per n
+// writes results/<channel>-<gpu>-variants.json, replacing only the variants it ran.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -42,6 +44,14 @@ if (arg("graph", "")) {
     textDim: Number(arg("text-dim", "512")),
     graphCapture: argv.includes("--capture"),
   });
+}
+
+const variants = arg("variants", "").split(",").filter(Boolean);
+if (variants.length) {
+  configs.length = 0;
+  const ns = arg("n", "1024,2048,4096").split(",").map(Number);
+  for (const v of variants)
+    configs.push({ name: v, variant: v, graph: "", ns, warmup: 2, runs: 8, chains: 1, chainSteps: 8 });
 }
 
 const server = await createServer({
@@ -88,7 +98,12 @@ for (const config of configs) {
 
 const out = { channel, gpuFlag: gpu, browserVersion: browser.version(), results };
 mkdirSync(join(here, "results"), { recursive: true });
-const tag = arg("graph", "") ? "-custom" : only ? `-${only}` : "";
-writeFileSync(join(here, "results", `${channel}-${gpu}${tag}.json`), JSON.stringify(out, null, 2));
+const tag = variants.length ? "-variants" : arg("graph", "") ? "-custom" : only ? `-${only}` : "";
+const file = join(here, "results", `${channel}-${gpu}${tag}.json`);
+if (variants.length && existsSync(file)) {
+  const earlier = JSON.parse(readFileSync(file, "utf8")).results;
+  out.results = [...earlier.filter((e) => !variants.includes(e.name)), ...results];
+}
+writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
 await browser.close();
 await server.close();

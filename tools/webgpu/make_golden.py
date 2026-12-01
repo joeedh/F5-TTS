@@ -6,6 +6,10 @@ intermediate a port stage needs. Model code is not changed.
 
   python tools/webgpu/make_golden.py --case en-short      # or --all, or several --case
   python tools/webgpu/make_golden.py --case tiny --init-tiny   # make the tiny weights first
+  python tools/webgpu/make_golden.py --case en-short --weights w8   # plan 05, D2
+
+--weights runs the same path with a weight variant's approximated tensors, read back from the files
+convert_precision.py built, and writes to testdata/webgpu/variants/<variant>/<case>/.
 
 Output: testdata/webgpu/<case>/manifest.json plus one .npy per tensor. Only `tiny` is committed.
 Every case runs twice and the two runs must give identical hashes (--no-recheck skips that).
@@ -18,6 +22,7 @@ import argparse
 import contextlib
 import hashlib
 import inspect
+import io
 import json
 import platform
 import shutil
@@ -36,6 +41,7 @@ import torch
 import torchaudio.functional as AF
 from huggingface_hub import hf_hub_download
 from omegaconf import OmegaConf
+from safetensors.torch import load_file
 from torch import Tensor, nn
 from vocos import Vocos
 
@@ -52,6 +58,7 @@ from tiny_model import load_tiny  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 OUT_ROOT = REPO / "testdata/webgpu"
+VARIANTS = REPO / "build/webgpu/variants"
 EXAMPLES = REPO / "src/f5_tts/infer/examples/basic"
 VOCAB = REPO / "src/f5_tts/infer/examples/vocab.txt"
 SR = ui.target_sample_rate
@@ -239,6 +246,28 @@ def load_models(case: Case, init_tiny: bool) -> tuple[CFM, Vocos]:
     return model.eval(), vocoder
 
 
+def apply_weights(model: CFM, vocoder: Vocos, variant: str) -> dict[str, Any]:  # Any: json values
+    """Replaces the checkpoint tensors with the variant's approximated ones, in fp32."""
+    path = VARIANTS / variant / "approx_weights.safetensors"
+    approx = load_file(path)
+    changed = 0
+    with torch.no_grad():
+        for owner, module in (("dit:", model), ("vocos:", vocoder)):
+            state = module.state_dict()  # shares storage with the module
+            for key, value in approx.items():
+                if not key.startswith(owner):
+                    continue
+                target = state[key.removeprefix(owner)]
+                assert target.shape == value.shape and value.dtype == target.dtype == torch.float32, key
+                changed += int(not torch.equal(target, value))
+                target.copy_(value)
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        while block := f.read(1 << 24):
+            digest.update(block)
+    return {"variant": variant, "tensors": len(approx), "changed": changed, "sha256": digest.hexdigest()}
+
+
 @contextlib.contextmanager
 def recording(model: CFM, vocoder: Vocos, rec: Recorder, nfe: int) -> Iterator[None]:
     dit = model.transformer
@@ -401,7 +430,14 @@ def run_case(case: Case, model: CFM, vocoder: Vocos, out: Path, threads: int) ->
     return rec
 
 
-def write_case(case: Case, rec: Recorder, out: Path, threads: int, elapsed: float) -> dict[str, str]:
+def write_case(
+    case: Case,
+    rec: Recorder,
+    out: Path,
+    threads: int,
+    elapsed: float,
+    weights: dict[str, Any] | None,  # Any: json values
+) -> dict[str, str]:
     for old in out.glob("*.npy"):
         old.unlink()
     hashes: dict[str, str] = {}
@@ -424,6 +460,7 @@ def write_case(case: Case, rec: Recorder, out: Path, threads: int, elapsed: floa
     sf.write(str(out / "final.wav"), rec.tensors["final.wav"].tensor, SR, subtype="FLOAT")
     manifest = {
         "case": case.name,
+        **({"weights": weights} if weights else {}),
         "git_commit": git_commit(),
         "python": platform.python_version(),
         "torch": torch.__version__,
@@ -461,6 +498,7 @@ def main() -> None:
     p.add_argument("--all", action="store_true")
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--init-tiny", action="store_true", help="make new tiny weights (overwrites the committed ones)")
+    p.add_argument("--weights", help="a variant in build/webgpu/variants/ (see above)")
     p.add_argument("--no-recheck", action="store_true", help="skip the second, determinism-check run")
     p.add_argument(
         "--out-root", type=Path, default=OUT_ROOT, help="write cases here (tiny weights are still read from testdata)"
@@ -469,6 +507,13 @@ def main() -> None:
     names: list[str] = sorted(CASES) if args.all else args.case
     if not names:
         p.error("give --case or --all")
+    if args.weights:
+        if any(CASES[n].model == "tiny" for n in names):
+            p.error("--weights is for the base model's cases")
+        args.out_root = args.out_root / "variants" / args.weights
+    weights: dict[str, Any] | None = None  # Any: json values
+    if isinstance(sys.stdout, io.TextIOWrapper):  # upstream prints the texts; a redirected stdout is cp1252 on Windows
+        sys.stdout.reconfigure(encoding="utf-8")
 
     failed: list[str] = []
     models: dict[str, tuple[CFM, Vocos]] = {}
@@ -476,13 +521,16 @@ def main() -> None:
         case = CASES[name]
         if case.model not in models:
             models[case.model] = load_models(case, args.init_tiny)
+            if args.weights:
+                weights = apply_weights(*models[case.model], args.weights)
+                print(f"{args.weights}: {json.dumps(weights)}", flush=True)
         model, vocoder = models[case.model]
         out = args.out_root / name
         out.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
         rec = run_case(case, model, vocoder, out, args.threads)
         elapsed = time.time() - t0
-        hashes = write_case(case, rec, out, args.threads, elapsed)
+        hashes = write_case(case, rec, out, args.threads, elapsed, weights)
         size = sum(e.tensor.nbytes for e in rec.tensors.values()) / 2**20
         print(f"{name}: {len(rec.chunks)} chunk(s), {len(hashes)} tensors, {size:.0f} MiB, {elapsed:.0f} s", flush=True)
         if not args.no_recheck:

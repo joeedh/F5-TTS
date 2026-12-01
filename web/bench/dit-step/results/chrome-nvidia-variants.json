@@ -1,0 +1,409 @@
+{
+  "channel": "chrome",
+  "gpuFlag": "nvidia",
+  "browserVersion": "158.0.8127.38",
+  "results": [
+    {
+      "graph": "fp32",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 3150,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 2283,
+          "singleMs": {
+            "median": 1802,
+            "min": 402.3,
+            "max": 1803.5
+          },
+          "chainMs": {
+            "median": 3558.3,
+            "min": 3558.3,
+            "max": 3558.3
+          },
+          "perStepInChainMs": 444.8,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 1043,
+          "singleMs": {
+            "median": 1051.3,
+            "min": 1044.9,
+            "max": 1056.2
+          },
+          "chainMs": {
+            "median": 8372.9,
+            "min": 8372.9,
+            "max": 8372.9
+          },
+          "perStepInChainMs": 1046.6,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2709,
+          "singleMs": {
+            "median": 2703.5,
+            "min": 2681.2,
+            "max": 2724.1
+          },
+          "chainMs": {
+            "median": 21419.3,
+            "min": 21419.3,
+            "max": 21419.3
+          },
+          "perStepInChainMs": 2677.4,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "fp32",
+      "pageErrors": []
+    },
+    {
+      "graph": "w16",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 4520,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 900,
+          "singleMs": {
+            "median": 500.6,
+            "min": 456.1,
+            "max": 586.6
+          },
+          "chainMs": {
+            "median": 8198.4,
+            "min": 8198.4,
+            "max": 8198.4
+          },
+          "perStepInChainMs": 1024.8,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 1045,
+          "singleMs": {
+            "median": 1049.6,
+            "min": 1042.1,
+            "max": 1053
+          },
+          "chainMs": {
+            "median": 8406.9,
+            "min": 8406.9,
+            "max": 8406.9
+          },
+          "perStepInChainMs": 1050.9,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2771,
+          "singleMs": {
+            "median": 2779.9,
+            "min": 2751.2,
+            "max": 2782.2
+          },
+          "chainMs": {
+            "median": 22201.3,
+            "min": 22201.3,
+            "max": 22201.3
+          },
+          "perStepInChainMs": 2775.2,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "w16",
+      "pageErrors": []
+    },
+    {
+      "graph": "w8",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 3799,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 888,
+          "singleMs": {
+            "median": 455.7,
+            "min": 431.2,
+            "max": 521.3
+          },
+          "chainMs": {
+            "median": 3558.1,
+            "min": 3558.1,
+            "max": 3558.1
+          },
+          "perStepInChainMs": 444.8,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 3423,
+          "singleMs": {
+            "median": 1059.3,
+            "min": 1053.3,
+            "max": 1065.9
+          },
+          "chainMs": {
+            "median": 8508.8,
+            "min": 8508.8,
+            "max": 8508.8
+          },
+          "perStepInChainMs": 1063.6,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2798,
+          "singleMs": {
+            "median": 2802.2,
+            "min": 2771.1,
+            "max": 2811.6
+          },
+          "chainMs": {
+            "median": 22177.7,
+            "min": 22177.7,
+            "max": 22177.7
+          },
+          "perStepInChainMs": 2772.2,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "w8",
+      "pageErrors": []
+    },
+    {
+      "graph": "fp16",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 3157,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 619,
+          "singleMs": {
+            "median": 364.8,
+            "min": 337.2,
+            "max": 410.5
+          },
+          "chainMs": {
+            "median": 2859.8,
+            "min": 2859.8,
+            "max": 2859.8
+          },
+          "perStepInChainMs": 357.5,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 867,
+          "singleMs": {
+            "median": 892.6,
+            "min": 867.1,
+            "max": 3295.8
+          },
+          "chainMs": {
+            "median": 6997.1,
+            "min": 6997.1,
+            "max": 6997.1
+          },
+          "perStepInChainMs": 874.6,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2363,
+          "singleMs": {
+            "median": 2364.4,
+            "min": 2362.7,
+            "max": 2367.1
+          },
+          "chainMs": {
+            "median": 18780,
+            "min": 18780,
+            "max": 18780
+          },
+          "perStepInChainMs": 2347.5,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "fp16",
+      "pageErrors": []
+    },
+    {
+      "graph": "q4",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 1845,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 594,
+          "singleMs": {
+            "median": 426.8,
+            "min": 384.9,
+            "max": 458.7
+          },
+          "chainMs": {
+            "median": 3248,
+            "min": 3248,
+            "max": 3248
+          },
+          "perStepInChainMs": 406,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 971,
+          "singleMs": {
+            "median": 972.3,
+            "min": 969.5,
+            "max": 972.9
+          },
+          "chainMs": {
+            "median": 7745.7,
+            "min": 7745.7,
+            "max": 7745.7
+          },
+          "perStepInChainMs": 968.2,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2600,
+          "singleMs": {
+            "median": 2606.3,
+            "min": 2603.2,
+            "max": 2613.5
+          },
+          "chainMs": {
+            "median": 20843.7,
+            "min": 20843.7,
+            "max": 20843.7
+          },
+          "perStepInChainMs": 2605.5,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "q4",
+      "pageErrors": []
+    },
+    {
+      "graph": "q8",
+      "graphCapture": false,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ortVersion": {
+        "common": "1.31.1",
+        "web": "1.31.1"
+      },
+      "createMs": 1547,
+      "perN": [
+        {
+          "n": 1024,
+          "firstMs": 697,
+          "singleMs": {
+            "median": 476.8,
+            "min": 463.1,
+            "max": 481.1
+          },
+          "chainMs": {
+            "median": 3762.2,
+            "min": 3762.2,
+            "max": 3762.2
+          },
+          "perStepInChainMs": 470.3,
+          "chainFinite": true
+        },
+        {
+          "n": 2048,
+          "firstMs": 1098,
+          "singleMs": {
+            "median": 1099.7,
+            "min": 1099.1,
+            "max": 1101.3
+          },
+          "chainMs": {
+            "median": 8791.2,
+            "min": 8791.2,
+            "max": 8791.2
+          },
+          "perStepInChainMs": 1098.9,
+          "chainFinite": true
+        },
+        {
+          "n": 4096,
+          "firstMs": 2856,
+          "singleMs": {
+            "median": 2859.5,
+            "min": 2856.6,
+            "max": 2863.9
+          },
+          "chainMs": {
+            "median": 22883,
+            "min": 22883,
+            "max": 22883
+          },
+          "perStepInChainMs": 2860.4,
+          "chainFinite": true
+        }
+      ],
+      "gpuErrors": [],
+      "name": "q8",
+      "pageErrors": []
+    }
+  ]
+}

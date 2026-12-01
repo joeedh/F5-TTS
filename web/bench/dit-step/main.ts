@@ -2,10 +2,13 @@
 // outputs stay on the GPU; a chain copies x_next back into x on the GPU between steps. run.mjs drives
 // window.runStepBench() in a fresh page per configuration. Plan 07 extends this page.
 import * as ort from "onnxruntime-web/webgpu";
+import { variantSources } from "../../src/weights/variant";
 
 export interface StepBenchOptions {
   /** File under `base`, such as "step_mha.onnx" or "step_mha_n1024.onnx". */
   graph: string;
+  /** A weight variant (plan 05); its step graph is used instead of `graph`. */
+  variant?: string;
   /** Model folder URL; default "/model/dit/base/". */
   base?: string;
   /** Text embedding width; 512 for the base model. */
@@ -65,7 +68,7 @@ async function benchN(
   session: ort.InferenceSession,
   device: GPUDevice,
   n: number,
-  opts: Required<Omit<StepBenchOptions, "graph" | "ns" | "base">>,
+  opts: Required<Omit<StepBenchOptions, "graph" | "ns" | "base" | "variant">>,
 ) {
   const feeds: Record<string, ort.Tensor> = {
     x: gpuTensor(device, random(n * 100), [1, n, 100]),
@@ -140,13 +143,18 @@ async function runStepBench(options: StepBenchOptions): Promise<Record<string, u
   };
   const BASE = options.base ?? "/model/dit/base/";
   const errors: string[] = [];
-  const graph = new Uint8Array(await (await fetch(BASE + options.graph)).arrayBuffer());
   const t0 = performance.now();
+  const { graph, externalData } = options.variant
+    ? await (await variantSources(`/model/variants/${options.variant}/`)).sources.step()
+    : {
+        graph: new Uint8Array(await (await fetch(BASE + options.graph)).arrayBuffer()),
+        externalData: [{ path: `${options.graph}.data`, data: `${BASE}${options.graph}.data` }],
+      };
   const session = await ort.InferenceSession.create(graph, {
     executionProviders: ["webgpu"],
     preferredOutputLocation: "gpu-buffer",
     enableGraphCapture: opts.graphCapture,
-    externalData: [{ path: `${options.graph}.data`, data: `${BASE}${options.graph}.data` }],
+    externalData,
   });
   const createMs = Math.round(performance.now() - t0);
   const device = await ort.env.webgpu.device;
@@ -158,7 +166,7 @@ async function runStepBench(options: StepBenchOptions): Promise<Record<string, u
     await session.release();
   }
   return {
-    graph: options.graph,
+    graph: options.variant ?? options.graph,
     graphCapture: opts.graphCapture,
     adapter: { vendor: device.adapterInfo.vendor, architecture: device.adapterInfo.architecture },
     userAgent: navigator.userAgent,

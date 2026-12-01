@@ -3,8 +3,9 @@
 import * as ort from "onnxruntime-web/webgpu";
 import { DiT } from "../../src/dit";
 import { sampleChunk, TensorLedger } from "../../src/pipeline/sample";
+import { ditOptions, type VariantRun } from "../parity/variant";
 
-export interface LargeNOptions {
+export interface LargeNOptions extends VariantRun {
   modelBase: string;
   sizes: number[];
   steps: number;
@@ -12,10 +13,12 @@ export interface LargeNOptions {
 }
 
 export async function runLargeN(options: LargeNOptions) {
-  const dit = await DiT.create({
-    textUrl: `${options.modelBase}text.onnx`,
-    stepUrl: `${options.modelBase}${options.stepFile ?? "step_mha.onnx"}`,
-  });
+  const dit = await DiT.create(
+    await ditOptions(options, {
+      textUrl: `${options.modelBase}text.onnx`,
+      stepUrl: `${options.modelBase}${options.stepFile ?? "step_mha.onnx"}`,
+    }),
+  );
   const device = await ort.env.webgpu.device;
   const gpuErrors: string[] = [];
   device.addEventListener("uncapturederror", (e) => gpuErrors.push((e as GPUUncapturedErrorEvent).error.message));

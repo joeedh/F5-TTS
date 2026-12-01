@@ -6,9 +6,14 @@ chunk and step; its tolerance is 10 times that, rounded up to a power of ten.
 
   .venv313\\Scripts\\python.exe tools/webgpu/measure_floor.py
   .venv313/Scripts/python.exe tools/webgpu/measure_floor.py --merge final.free_running
+  .venv313/Scripts/python.exe tools/webgpu/measure_floor.py --fp16 --case en-short --case zh-short
 
 --merge reruns only the free-running stage, replaces only the named checks' rows in floors.json, and
 rebuilds tolerances.json from that, so a new check does not shift the existing tolerances.
+
+--fp16 measures PyTorch's own fp16 instead (plan 05, D2): the DiT in fp16 on CUDA as upstream runs it, with
+the vocoder in fp32, against the fp32 golden data. It covers the DiT and free-running checks, sets no
+tolerance, and writes testdata/webgpu/floors_fp16.json.
 
 Writes testdata/webgpu/floors.json (every measurement) and testdata/webgpu/tolerances.json (the
 table both parity runners read). The tiny case is measured and reported, but its random weights do not
@@ -108,11 +113,21 @@ def complex_stft(head_out: np.ndarray) -> np.ndarray:
     return np.concatenate([mag * np.cos(phase), mag * np.sin(phase)], axis=-1)
 
 
-def measure_case(name: str, model: Any, vocoder: Any, dev: torch.device, fl: Floors) -> None:  # Any: CFM, Vocos
+def measure_case(
+    name: str,
+    model: Any,  # Any: CFM
+    vocoder: Any,  # Any: Vocos
+    dev: torch.device,
+    fl: Floors,
+    fp16: bool = False,
+) -> None:
     g = Golden(name)
     man = g.manifest
-    nfe = man["settings"]["nfe_step"]
-    dit = model.transformer
+
+    if fp16:
+        measure_dit(g, model, dev, fl, torch.float16)
+        measure_free_running(g, model, vocoder, dev, fl, torch.float16)
+        return
 
     # mel: from the golden reference audio
     with torch.inference_mode():
@@ -130,7 +145,22 @@ def measure_case(name: str, model: Any, vocoder: Any, dev: torch.device, fl: Flo
         res = torchaudio.transforms.Resample(man["prep"]["sample_rate"], 24000).to(dev)(mono)
         fl.add("audio.resample", name, "audio.ref", metrics(res, g.np("audio.ref")), res)
 
-    # dit: every call teacher-forced; internals at the steps the golden data has
+    measure_dit(g, model, dev, fl)
+    measure_vocoder(g, vocoder, dev, fl)
+    measure_free_running(g, model, vocoder, dev, fl)
+
+
+def measure_dit(
+    g: Golden,
+    model: Any,  # Any: CFM
+    dev: torch.device,
+    fl: Floors,
+    dtype: torch.dtype = torch.float32,
+) -> None:
+    """Every DiT call teacher-forced; internals at the steps the golden data has."""
+    name, man = g.dir.name, g.manifest
+    nfe = man["settings"]["nfe_step"]
+    dit = model.transformer
     internal_steps = set(man["settings"]["dit_internal_steps"])
     captured: dict[str, list[Tensor]] = {}
 
@@ -150,15 +180,16 @@ def measure_case(name: str, model: Any, vocoder: Any, dev: torch.device, fl: Flo
     cfg = man["settings"]["cfg_strength"]
     pg = GoldenCase(name, OUT_ROOT)
     for c in range(len(man["chunks"])):
-        step_cond = g.t(f"c{c}.dit.step_cond", dev)
+        step_cond = g.t(f"c{c}.dit.step_cond", dev).to(dtype)
         text = g.t(f"c{c}.dit.text_ids", dev)
-        grid_t = g.t(f"c{c}.plan.t", dev)
+        grid_t = g.t(f"c{c}.plan.t", dev).to(dtype)
         for s in range(nfe):
             p = f"c{c}.dit.s{s:02d}"
             captured.clear()
-            x = g.t(f"{p}.x", dev)
+            x = g.t(f"{p}.x", dev).to(dtype)
             with torch.inference_mode():
-                out = dit(x=x, cond=step_cond, text=text, time=g.t(f"{p}.t", dev)[0], cfg_infer=True, cache=False)
+                time = g.t(f"{p}.t", dev)[0].to(dtype)
+                out = dit(x=x, cond=step_cond, text=text, time=time, cfg_infer=True, cache=False)
             cond, uncond = torch.chunk(out, 2, dim=0)
             fl.add("dit.out", name, f"{p}.out_cond", metrics(cond, g.np(f"{p}.out_cond")), cond)
             fl.add("dit.out", name, f"{p}.out_uncond", metrics(uncond, g.np(f"{p}.out_uncond")), uncond)
@@ -180,7 +211,10 @@ def measure_case(name: str, model: Any, vocoder: Any, dev: torch.device, fl: Flo
     for h in hooks:
         h.remove()
 
-    # vocoder: from the golden mel_out of each chunk
+
+def measure_vocoder(g: Golden, vocoder: Any, dev: torch.device, fl: Floors) -> None:  # Any: Vocos
+    """From the golden mel_out of each chunk."""
+    name, man = g.dir.name, g.manifest
     head_out_rec: list[Tensor] = []
     head_hook = getattr(vocoder.head, "out").register_forward_hook(
         lambda _m, _a, o: head_out_rec.append(o)  # pyright: ignore[reportUnknownLambdaType]  # hook signature
@@ -207,7 +241,6 @@ def measure_case(name: str, model: Any, vocoder: Any, dev: torch.device, fl: Flo
         fl.add("vocoder.stft_complex", name, f"c{c}.vocoder.head_out", metrics(complex_stft(ho), complex_stft(gho)))
         fl.add("vocoder.wav", name, f"c{c}.vocoder.wav", metrics(wav.squeeze(), g.np(f"c{c}.vocoder.wav")), wav)
     head_hook.remove()
-    measure_free_running(g, model, vocoder, dev, fl)
 
 
 def cross_fade(waves: list[np.ndarray], seconds: float) -> np.ndarray:
@@ -225,7 +258,14 @@ def cross_fade(waves: list[np.ndarray], seconds: float) -> np.ndarray:
     return final
 
 
-def measure_free_running(g: Golden, model: Any, vocoder: Any, dev: torch.device, fl: Floors) -> None:  # Any: CFM, Vocos
+def measure_free_running(
+    g: Golden,
+    model: Any,  # Any: CFM
+    vocoder: Any,  # Any: Vocos
+    dev: torch.device,
+    fl: Floors,
+    dtype: torch.dtype = torch.float32,
+) -> None:
     """Free-running ODE with the golden noise injected, then the vocoder, rescale and cross-fade."""
     name, man = g.dir.name, g.manifest
     nfe = man["settings"]["nfe_step"]
@@ -236,7 +276,7 @@ def measure_free_running(g: Golden, model: Any, vocoder: Any, dev: torch.device,
     waves: list[np.ndarray] = []
     real_odeint = cfm_module.odeint
     for c, chunk in enumerate(man["chunks"]):
-        y0 = g.t(f"c{c}.noise.y0", dev)
+        y0 = g.t(f"c{c}.noise.y0", dev).to(dtype)
         grid: list[Tensor] = []
 
         def odeint(fn: Callable[..., Tensor], _y0: Tensor, t: Tensor, **kw: Any) -> Tensor:  # Any: options
@@ -257,7 +297,7 @@ def measure_free_running(g: Golden, model: Any, vocoder: Any, dev: torch.device,
         finally:
             cfm_module.odeint = real_odeint
         fl.add("plan.t", name, f"c{c}.plan.t", metrics(grid[0], g.np(f"c{c}.plan.t")), grid[0])
-        mel_out = out[:, chunk["ref_audio_len"] :, :].permute(0, 2, 1)
+        mel_out = out.to(torch.float32)[:, chunk["ref_audio_len"] :, :].permute(0, 2, 1)  # as infer_batch_process
         fl.add("mel_out.free_running", name, f"c{c}.mel_out", metrics(mel_out, g.np(f"c{c}.mel_out")), mel_out)
         with torch.inference_mode():
             wav = vocoder.decode(mel_out)
@@ -316,9 +356,17 @@ def main() -> None:
     p.add_argument("--case", action="append", choices=sorted(CASES), default=[])
     p.add_argument("--from-floors", action="store_true", help="rebuild tolerances.json from floors.json, no GPU")
     p.add_argument("--dump", action="store_true", help="save the CUDA outputs to <case>/cuda/ (parity smoke test)")
+    p.add_argument("--fp16", action="store_true", help="see above")
     p.add_argument("--merge", action="append", default=[], metavar="CHECK", help="see above; repeatable")
     args = p.parse_args()
 
+    if args.fp16:
+        if args.dump or args.merge or args.from_floors:
+            p.error("--fp16 takes only --case")
+        names = args.case or ["en-short", "zh-short"]
+        fl = measure(names, fp16=True)
+        report_fp16(fl, names)
+        return
     if args.merge:
         old = json.loads((OUT_ROOT / "floors.json").read_text())["rows"]
         names = args.case or sorted({r["case"] for r in old})
@@ -350,7 +398,22 @@ def report_remeasured(old: list[dict[str, Any]], new: list[dict[str, Any]], merg
             print(f"rerun {r['check']} {r['case']}/{r['tensor']}: rel_l2 {o['rel_l2']} -> {r['rel_l2']} (kept)")
 
 
-def measure(names: list[str], dump: bool = False, free_running_only: bool = False) -> Floors:
+def report_fp16(fl: Floors, names: list[str]) -> None:
+    """Writes every row and the worst per check, and prints the latter."""
+    summary: dict[str, dict[str, Any]] = {}  # Any: json
+    for check in dict.fromkeys(r["check"] for r in fl.rows):
+        for key in ("rel_l2", "max_abs"):
+            w = fl.worst(check, key)
+            if w is not None:
+                summary.setdefault(check, {}).update({key: w[key], f"{key}_at": f"{w['case']}/{w['tensor']}"})
+    measured = {"torch": torch.__version__, "gpu": torch.cuda.get_device_name(), "cases": names}
+    doc = {"measured_with": measured, "worst": summary, "rows": fl.rows}
+    (OUT_ROOT / "floors_fp16.json").write_text(json.dumps(doc, indent=1) + "\n")
+    for check, s in summary.items():
+        print(f"{check}: rel_l2 {s.get('rel_l2')} at {s.get('rel_l2_at')}, max_abs {s.get('max_abs')}")
+
+
+def measure(names: list[str], dump: bool = False, free_running_only: bool = False, fp16: bool = False) -> Floors:
     assert torch.cuda.is_available(), "needs CUDA (run in .venv313)"
     dev = torch.device("cuda")
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -363,13 +426,15 @@ def measure(names: list[str], dump: bool = False, free_running_only: bool = Fals
         case = CASES[name]
         if case.model not in models:
             model, vocoder = load_models(case, init_tiny=False)
-            models[case.model] = (model.to(dev).eval(), vocoder.to(dev).eval())
+            # upstream's load_checkpoint does model.to(fp16) on this GPU; the vocoder stays fp32
+            dtype = torch.float16 if fp16 else torch.float32
+            models[case.model] = (model.to(dev, dtype).eval(), vocoder.to(dev).eval())
         model, vocoder = models[case.model]
         n0 = len(fl.rows)
         if free_running_only:
             measure_free_running(Golden(name), model, vocoder, dev, fl)
         else:
-            measure_case(name, model, vocoder, dev, fl)
+            measure_case(name, model, vocoder, dev, fl, fp16)
         print(f"{name}: {len(fl.rows) - n0} comparisons", flush=True)
     return fl
 

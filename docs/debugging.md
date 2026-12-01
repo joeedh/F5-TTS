@@ -2,6 +2,20 @@
 
 Running log. Add an entry for each bug or useful technique: symptom, cause, fix or diagnosis steps.
 
+## 2026-11-30: weight variants' precision and speed (plan 05 step 4)
+
+- **The `fp16` text graph gave NaN for chunks above n of about 2100.** It was found while asking why `fp16`'s text embedding was 6 times CUDA fp16's error (9.4e-3 against 1.5e-3) on both GPUs.
+  - Cause: each ConvNeXt block's GRN takes an L2 norm over the sequence, padding included. Its sum of squares reaches 58,000 at n = 1913 and about 130,000 at n = 4096, beyond fp16's 65,504. On WebGPU the norm becomes infinity, then NaN everywhere after the first block. PyTorch on CUDA keeps that sum in fp32, so upstream's fp16 never hits it.
+  - The parity cases (n = 1913 at most) were just under the limit, and the step benchmark at n = 4096 doesn't run the text graph, so neither showed it.
+  - The rest of the 9.4e-3: ORT Web's fp16 MatMul sums in fp16. The error jumps fivefold at each block's first linear layer, where CUDA's stays flat.
+  - Fix: the `fp16` variant keeps the text graph in fp32 compute, with f16 weights. It runs once per chunk. Its error is now 3.8e-4 / 5.3e-4 (cond / uncond), at both n.
+  - Guard: `WEIGHT_VARIANT=fp16` on `large-n.spec.ts` runs the text graph at n = 2048, 4096 and 8192. It failed on the old build at 4096 and passes now.
+  - How it was found: copy the graph with every float intermediate added as a graph output, run the fp32 and fp16 copies in the browser, and compare tensor by tensor in node order. Hook the same PyTorch modules in fp32 and fp16 on CUDA for the reference.
+- **`q8` was 3 to 4 times slower per step than `fp32`, on both GPUs.** `q4` was not.
+  - Cause: the block size. ORT Web's `MatMulNBits` runs 8-bit blocks of 128 slowly. A probe build with 8-bit blocks of 32 ran within 7% of `fp32` and was more accurate, for 35 MB more.
+  - Telling bits from block size took one extra build and a 2-minute benchmark. `q8` now uses blocks of 32.
+- **A disturbed benchmark looks like a real result.** One RTX 5050 run gave `q8` 9.5 to 15.3 s at n = 2048 and 7.7 s at n = 4096. A smaller n can't be slower, and a rerun gave 3.6 s. Check that time grows with n, and that single and chained runs agree, before quoting a figure.
+
 ## 2026-11-24: loading weight variants in Chrome (plan 05 step 3)
 
 - **A shard can need rewriting even when no tensor changes dtype.** `q4` failed with `Deserialize tensor val_2372_scales failed. Failed to load external data file ""step.data.3"", error: Out of bounds.`

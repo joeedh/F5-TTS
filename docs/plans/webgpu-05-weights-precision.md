@@ -88,9 +88,9 @@ Nothing is uploaded until the user has settled the model card's attribution word
 | `fp32` | fp32 | fp32 | nothing | 1.37 GB (today) |
 | `w16` | fp16 | fp32; the loader widens to fp32 before ORT sees them | nothing | about 0.70 GB |
 | `w8` | int8 with per-block scales | fp32; the loader dequantizes | nothing | about 0.38 GB |
-| `fp16` | fp16 | fp16, with fp32 graph inputs and outputs | `shader-f16` | about 0.70 GB |
-| `mixed` | fp16, and fp32 where kept | fp16, except a block list (D2) | `shader-f16` | 0.70 GB or more |
-| `q8` | `MatMulNBits` 8-bit, other tensors as in `w16` | fp32 activations, weights dequantized in the kernel | step 1's answer | about 0.38 GB |
+| `fp16` | fp16 | fp16, with fp32 graph inputs and outputs; the text graph fp32 (step 4) | `shader-f16` | about 0.70 GB |
+| `mixed` | fp16, and fp32 where kept | fp16, except a block list (D2). Not built (step 4) | `shader-f16` | 0.70 GB or more |
+| `q8` | `MatMulNBits` 8-bit, blocks of 32 (step 4), other tensors as in `w16` | fp32 activations, weights dequantized in the kernel | step 1's answer | about 0.38 GB |
 | `q4` | the same, 4-bit | the same | step 1's answer | about 0.22 GB |
 
 - **The storage variants (`w16`, `w8`)** use the fp32 graph unchanged. They need no new kernel and run anywhere `fp32` does. `w16` halves the download for the cost of rounding the weights; `w8` nearly quarters it. Their only cost is the weight error, which the quality harness judges.
@@ -291,6 +291,7 @@ ORT's source is not reachable, so this step probes. Write the results to `docs/r
     | `q4` | 0.89 s | 2.6 s |
 
     - `q8` is 3.7 times slower per step than `fp32` on both GPUs, and `q4` is no faster than `fp32`. The cause is not known: `q8` differs from `q4` in bits and in block size (128 against 32). Step 4 should find out which before it spends quality runs on `q8`.
+      - Step 4: the block size. `q8` now uses blocks of 32.
     - `fp16` is 14% faster on the RTX 5050 and 19% faster on the Intel GPU.
   - **Against the fp32 golden data, informational** (step 4 compares the approximated variants with their own). Step 0's conditional output, relative L2, RTX 5050: `fp32` 1.2e-6, `w16` 1.5e-4, `q8` 4.7e-3, `w8` 4.8e-3, `fp16` 6.1e-3, `q4` 4.9e-2. The approximated weights match their ORT CPU figures from step 2; `fp16` is 18 times its ORT CPU figure, as step 1's kernel probe predicted. The vocoder gives 5.0e-3 for every variant with an fp16-stored vocoder, against 4.3e-4 for `fp32`.
   - **Through `TTS.create({ variantUrl })`, RTX 5050, en-short:** the `fp32` variant passes `final.free_running` at 7.8e-4 (tolerance 0.1). `w8` generates audio, and differs from the `fp32` golden audio by 0.38; step 4 compares it with its own golden data. `WEIGHT_VARIANT=<v>` on `final.spec.ts` runs this.
@@ -311,12 +312,21 @@ ORT's source is not reachable, so this step probes. Write the results to `docs/r
   - the table of errors and speeds is in the research doc;
   - a variant that fails its kernel check has been fixed, or dropped with the reason;
   - `mixed`'s block list is settled.
+- Result, 2026-11-30: every variant passes its kernel check on both GPUs. Two variants were changed on the way: `q8` now uses blocks of 32, and `fp16` keeps its text graph in fp32. The tables are in [research/webgpu-weights.md](../research/webgpu-weights.md) under "The variants on WebGPU".
+  - **Kernel error:** `w16`, `w8`, `q8` and `q4` pass every check against golden data made from their own weights (`make_golden.py --weights`, en-short and zh-short), with `fp32`'s margins: at most 0.15 of the DiT tolerances, 5.6e-5 on the free-running mel (tolerance 1e-3) and 1.2e-2 on the final audio (tolerance 0.1). So their cost is all weight error, for step 5.
+  - **`fp16`** is closer to fp32 than PyTorch's fp16 on CUDA on every check (`measure_floor.py --fp16`, `testdata/webgpu/floors_fp16.json`). For example, one DiT call is 1.2e-2 against CUDA's 3.5e-2, and the free-running mel at most 4.2e-2 against 9.8e-2. It fails the fp32 tolerances, as CUDA's fp16 does; recorded, not gated.
+  - **`fp16`'s text graph gave NaN above n of about 2100.** Its GRN norm over the padded sequence overflows fp16 (debugging.md, 2026-11-30). The text graph now stays fp32 compute with f16 weights; its error went from 9.4e-3 to 5.9e-4, and chunk time did not change. `large-n.spec.ts` with `WEIGHT_VARIANT=fp16` guards it: it failed on the old build at n = 4096 and passes now at 2048, 4096 and 8192.
+  - **`q8`'s slowness was its block size.** 8-bit blocks of 128 ran 3 to 4 times slower than `fp32` on both GPUs; a probe build with blocks of 32 ran within 7% of `fp32`, with less weight error (2.6e-3 against 4.0e-3 for one step on ORT CPU), for 35 MB more. `q8` is rebuilt with blocks of 32 (0.445 GB) and its golden data and checks were redone.
+  - **Speed per step:** only `fp16` is faster than `fp32`, by 12 to 18% on the RTX 5050 and 14 to 25% on Intel. The other variants run at `fp32`'s speed, within 8%. So the smaller variants save download and memory, not time.
+  - **`mixed` is not built.** `fp16` already beats CUDA fp16's error on every check, so there is no measured gap for a block list to close, and step 1 found that keeping the matmuls in fp32 would give up most of the speed. Step 5's quality runs can bring it back if `fp16` loses on WER or SIM.
+  - `make_golden.py` gained `--weights`; `measure_floor.py` gained `--fp16`. The `dit`, `sample`, `final` and `large-n` specs take `WEIGHT_VARIANT` (`web/test/browser-local/variant.ts`), and `dit-step/run.mjs` takes `--variants`.
+  - `q4` is still step 2's build, without the `features` field (none needed).
 
 ### Step 5. Quality (D2)
 
 - `quality_torch.py --fp16`: the PyTorch CUDA fp16 side, with CPU noise, for both languages, scored like the others.
 - `run.mjs --variant <v>`: the port side per variant, in `gen/webgpu-<v>/`. `quality_score.py` takes any list of sides, and `--report` compares each with PyTorch fp32.
-- Order: the storage variants first, then `q8` and `q4` (and `q4` with 8-bit AdaLN weights if plain `q4` fails), then `fp16` and `mixed`. All on the RTX 5050. The variants that pass and might ship are also run on the Intel GPU.
+- Order: the storage variants first, then `q8` and `q4` (and `q4` with 8-bit AdaLN weights if plain `q4` fails), then `fp16` (`mixed` only if `fp16` fails; step 4). All on the RTX 5050. The variants that pass and might ship are also run on the Intel GPU.
 - **Time budget:** about 45 minutes per variant on the RTX 5050 and about 2 hours on the Intel GPU, both languages, plus scoring. Seven variants and the PyTorch fp16 side come to roughly 8 hours of NVIDIA time, and 2 to 3 Intel runs another 4 to 6. One job at a time.
 - Listening: for each variant, the five utterances per language with the largest SIM differences, both sides, in `build/webgpu/listen/variants/`. They go to the user.
 - Done when: the quality table is in `docs/research/webgpu-quality.md` and the listening files are with the user.

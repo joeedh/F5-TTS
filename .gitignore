@@ -194,6 +194,7 @@ web/test-results/
 web/playwright-report/
 !testdata/webgpu/tolerances.json
 !testdata/webgpu/floors.json
+!testdata/webgpu/floors_fp16.json
 # CUDA outputs saved by measure_floor.py --dump, for the parity smoke test
 testdata/webgpu/*/cuda/
 # plan 01: only the unfused tiny graphs are committed; export_dit.py --attention mha|onnx23 rebuilds the rest

@@ -7,7 +7,6 @@ import { DiT } from "../../src/dit";
 import { errorSpread, withPlacement } from "../ort/diagnostics";
 import {
   compare,
-  httpReader,
   judge,
   loadCase,
   loadTolerances,
@@ -17,12 +16,12 @@ import {
   type Result,
   type Tensor,
 } from "../parity";
+import { ditOptions, readers, type VariantRun } from "../parity/variant";
 
-export interface DitParityOptions {
+export interface DitParityOptions extends VariantRun {
   caseName: string;
   /** Folder URL with text.onnx and step*.onnx, such as "/testdata/webgpu/tiny/onnx/" or "/model/dit/base/". */
   modelBase: string;
-  goldenBase?: string;
   attention?: "unfused" | "mha" | "onnx23";
   /** Run step_debug*.onnx instead of step*.onnx and check the internal outputs too. */
   debug?: boolean;
@@ -48,20 +47,16 @@ const pad2 = (s: number) => String(s).padStart(2, "0");
 
 export async function runDitParity(options: DitParityOptions) {
   const t0 = performance.now();
-  const read = httpReader(options.goldenBase ?? "/testdata/webgpu");
-  const golden = await loadCase(read, options.caseName);
-  const tolerances = await loadTolerances(read);
+  const read = readers(options);
+  const golden = await loadCase(read.golden, options.caseName);
+  const tolerances = await loadTolerances(read.tolerances);
   const settings = golden.manifest.settings as { cfg_strength: number; nfe_step: number; dit_internal_steps: number[] };
   const suffix = (options.attention ?? "unfused") === "unfused" ? "" : `_${options.attention}`;
   const stepFile = `${options.debug ? "step_debug" : "step"}${suffix}.onnx`;
 
-  const { value: dit, placement } = await withPlacement(() =>
-    DiT.create({
-      textUrl: `${options.modelBase}text.onnx`,
-      stepUrl: `${options.modelBase}${stepFile}`,
-      logSeverityLevel: 0,
-    }),
-  );
+  const urls = { textUrl: `${options.modelBase}text.onnx`, stepUrl: `${options.modelBase}${stepFile}` };
+  const graphs = await ditOptions(options, urls);
+  const { value: dit, placement } = await withPlacement(() => DiT.create({ ...graphs, logSeverityLevel: 0 }));
   const loadMs = performance.now() - t0;
 
   const device = await ort.env.webgpu.device;

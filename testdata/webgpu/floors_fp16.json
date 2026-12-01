@@ -1,0 +1,3410 @@
+{
+ "measured_with": {
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "cases": [
+   "en-short",
+   "zh-short"
+  ]
+ },
+ "worst": {
+  "dit.out": {
+   "rel_l2": 0.035287408964612105,
+   "rel_l2_at": "zh-short/c0.dit.s31.out_cond",
+   "max_abs": 3.3726953268051147,
+   "max_abs_at": "zh-short/c0.dit.s31.out_cond"
+  },
+  "dit.v": {
+   "rel_l2": 0.043535421001192134,
+   "rel_l2_at": "zh-short/c0.dit.s31.v",
+   "max_abs": 9.093358993530273,
+   "max_abs_at": "zh-short/c0.dit.s29.v"
+  },
+  "dit.x_next": {
+   "rel_l2": 0.0029380841982578477,
+   "rel_l2_at": "zh-short/c0.dit.s30.x_next",
+   "max_abs": 0.44097042083740234,
+   "max_abs_at": "zh-short/c0.dit.s29.x_next"
+  },
+  "dit_internal.time_embed": {
+   "rel_l2": 0.00031617785107411657,
+   "rel_l2_at": "en-short/c0.dit_internal.s16.time_embed",
+   "max_abs": 0.003710031509399414,
+   "max_abs_at": "en-short/c0.dit_internal.s16.time_embed"
+  },
+  "dit_internal.text_embed": {
+   "rel_l2": 0.001512406907103325,
+   "rel_l2_at": "zh-short/c0.dit_internal.text_embed_uncond",
+   "max_abs": 0.004384279251098633,
+   "max_abs_at": "zh-short/c0.dit_internal.text_embed_uncond"
+  },
+  "dit_internal.input_embed": {
+   "rel_l2": 0.0004716982935135422,
+   "rel_l2_at": "zh-short/c0.dit_internal.s00.input_embed",
+   "max_abs": 0.172149658203125,
+   "max_abs_at": "zh-short/c0.dit_internal.s16.input_embed_uncond"
+  },
+  "dit_internal.block": {
+   "rel_l2": 0.09578156897078108,
+   "rel_l2_at": "en-short/c0.dit_internal.s00.block15",
+   "max_abs": 61.97657012939453,
+   "max_abs_at": "en-short/c0.dit_internal.s00.block14"
+  },
+  "dit_internal.norm_out": {
+   "rel_l2": 0.04877194255508974,
+   "rel_l2_at": "en-short/c0.dit_internal.s00.norm_out",
+   "max_abs": 3.5067198276519775,
+   "max_abs_at": "en-short/c0.dit_internal.s00.norm_out"
+  },
+  "plan.t": {
+   "rel_l2": 0.0004332562461115098,
+   "rel_l2_at": "en-short/c0.plan.t",
+   "max_abs": 0.00048828125,
+   "max_abs_at": "en-short/c0.plan.t"
+  },
+  "mel_out.free_running": {
+   "rel_l2": 0.09762717217314283,
+   "rel_l2_at": "zh-short/c0.mel_out",
+   "max_abs": 5.037211656570435,
+   "max_abs_at": "zh-short/c0.mel_out"
+  },
+  "final.free_running": {
+   "rel_l2": 0.9106029797698659,
+   "rel_l2_at": "en-short/final.wav",
+   "max_abs": 1.7097341418266296,
+   "max_abs_at": "en-short/final.wav"
+  }
+ },
+ "rows": [
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s00.out_cond",
+   "max_abs": 0.5184054374694824,
+   "rel_l2": 0.024257065048088517,
+   "cos": 0.9997058798608359,
+   "ref_abs_max": 12.277524948120117
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s00.out_uncond",
+   "max_abs": 0.3863358497619629,
+   "rel_l2": 0.0010323135891626655,
+   "cos": 0.9999994717466977,
+   "ref_abs_max": 12.677433013916016
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s00.v",
+   "max_abs": 1.5592694282531738,
+   "rel_l2": 0.033001591716265474,
+   "cos": 0.9994569460727173,
+   "ref_abs_max": 30.550247192382812
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s00.x_next",
+   "max_abs": 0.002929210662841797,
+   "rel_l2": 0.0003801061121121579,
+   "cos": 0.999999927759999,
+   "ref_abs_max": 4.650657653808594
+  },
+  {
+   "check": "dit_internal.time_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.time_embed",
+   "max_abs": 0.0009272098541259766,
+   "rel_l2": 0.0001678255480677787,
+   "cos": 0.9999999859625656,
+   "ref_abs_max": 4.1956868171691895
+  },
+  {
+   "check": "dit_internal.text_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.text_embed",
+   "max_abs": 0.0038666725158691406,
+   "rel_l2": 0.0009010958794066779,
+   "cos": 0.9999995941961142,
+   "ref_abs_max": 4.6321306228637695
+  },
+  {
+   "check": "dit_internal.text_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.text_embed_uncond",
+   "max_abs": 0.004023551940917969,
+   "rel_l2": 0.0014346907084988947,
+   "cos": 0.9999989708493052,
+   "ref_abs_max": 4.313282012939453
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.input_embed",
+   "max_abs": 0.030643463134765625,
+   "rel_l2": 0.00042556964575806436,
+   "cos": 0.9999999094953473,
+   "ref_abs_max": 35.861083984375
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.input_embed_uncond",
+   "max_abs": 0.015485763549804688,
+   "rel_l2": 0.0004321420398912119,
+   "cos": 0.9999999069765827,
+   "ref_abs_max": 17.997413635253906
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block00",
+   "max_abs": 0.3311424255371094,
+   "rel_l2": 0.0011535613768746292,
+   "cos": 0.9999993363861197,
+   "ref_abs_max": 59.853668212890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block01",
+   "max_abs": 0.36100006103515625,
+   "rel_l2": 0.00213307065336417,
+   "cos": 0.9999977261100834,
+   "ref_abs_max": 61.65117645263672
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block02",
+   "max_abs": 0.9723033905029297,
+   "rel_l2": 0.0023988350646557246,
+   "cos": 0.9999971237885573,
+   "ref_abs_max": 63.75028610229492
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block03",
+   "max_abs": 0.945422887802124,
+   "rel_l2": 0.0024620064902315633,
+   "cos": 0.9999969702200354,
+   "ref_abs_max": 61.76984405517578
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block04",
+   "max_abs": 9.316957950592041,
+   "rel_l2": 0.07175534941890348,
+   "cos": 0.997425610535264,
+   "ref_abs_max": 54.71140670776367
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block05",
+   "max_abs": 8.93250560760498,
+   "rel_l2": 0.066676201556077,
+   "cos": 0.9977771062136106,
+   "ref_abs_max": 54.69831848144531
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block06",
+   "max_abs": 8.791938304901123,
+   "rel_l2": 0.0655441410003391,
+   "cos": 0.9978519050540511,
+   "ref_abs_max": 54.831092834472656
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block07",
+   "max_abs": 8.91845178604126,
+   "rel_l2": 0.06056255695452996,
+   "cos": 0.9981659070275913,
+   "ref_abs_max": 57.384803771972656
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block08",
+   "max_abs": 8.968159198760986,
+   "rel_l2": 0.058811207251651204,
+   "cos": 0.9982704400023537,
+   "ref_abs_max": 60.28413009643555
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block09",
+   "max_abs": 9.098997592926025,
+   "rel_l2": 0.05635042841931419,
+   "cos": 0.9984114877671888,
+   "ref_abs_max": 587.7583618164062
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block10",
+   "max_abs": 9.450164794921875,
+   "rel_l2": 0.05595941826904894,
+   "cos": 0.998433456397449,
+   "ref_abs_max": 771.571533203125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block11",
+   "max_abs": 19.602201461791992,
+   "rel_l2": 0.05850283537181849,
+   "cos": 0.9982880656191376,
+   "ref_abs_max": 879.1594848632812
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block12",
+   "max_abs": 49.4570198059082,
+   "rel_l2": 0.06940195676286383,
+   "cos": 0.9975907309735687,
+   "ref_abs_max": 984.5931396484375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block13",
+   "max_abs": 60.17958068847656,
+   "rel_l2": 0.08561549519689832,
+   "cos": 0.9963330425013128,
+   "ref_abs_max": 1065.4708251953125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block14",
+   "max_abs": 61.97657012939453,
+   "rel_l2": 0.09436918332222013,
+   "cos": 0.9955449406279815,
+   "ref_abs_max": 1256.1416015625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block15",
+   "max_abs": 44.72224807739258,
+   "rel_l2": 0.09578156897078108,
+   "cos": 0.9954109832421434,
+   "ref_abs_max": 1346.85546875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block16",
+   "max_abs": 46.24067306518555,
+   "rel_l2": 0.09069287014292594,
+   "cos": 0.9958847001239158,
+   "ref_abs_max": 1809.485595703125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block17",
+   "max_abs": 36.507442474365234,
+   "rel_l2": 0.08398697352560534,
+   "cos": 0.9964702734936878,
+   "ref_abs_max": 2136.053466796875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block18",
+   "max_abs": 38.701005935668945,
+   "rel_l2": 0.0813529393179066,
+   "cos": 0.9966895513039021,
+   "ref_abs_max": 2096.824951171875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block19",
+   "max_abs": 37.43789863586426,
+   "rel_l2": 0.07509569192668746,
+   "cos": 0.9971795031613185,
+   "ref_abs_max": 2023.3853759765625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block20",
+   "max_abs": 40.76755142211914,
+   "rel_l2": 0.06860008505386699,
+   "cos": 0.9976465211270732,
+   "ref_abs_max": 1944.717529296875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.block21",
+   "max_abs": 39.17277526855469,
+   "rel_l2": 0.061744506883921635,
+   "cos": 0.9980934830303525,
+   "ref_abs_max": 1839.662841796875
+  },
+  {
+   "check": "dit_internal.norm_out",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s00.norm_out",
+   "max_abs": 3.5067198276519775,
+   "rel_l2": 0.04877194255508974,
+   "cos": 0.9988105602966671,
+   "ref_abs_max": 16.89383888244629
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s01.out_cond",
+   "max_abs": 0.5060114860534668,
+   "rel_l2": 0.011908029636431908,
+   "cos": 0.9999307846694963,
+   "ref_abs_max": 12.659278869628906
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s01.out_uncond",
+   "max_abs": 0.2658061981201172,
+   "rel_l2": 0.001151622865937319,
+   "cos": 0.9999993564928297,
+   "ref_abs_max": 12.571782112121582
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s01.v",
+   "max_abs": 1.5081729888916016,
+   "rel_l2": 0.016982433578609575,
+   "cos": 0.9998582126391876,
+   "ref_abs_max": 30.126903533935547
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s01.x_next",
+   "max_abs": 0.005250215530395508,
+   "rel_l2": 0.00048403167660920123,
+   "cos": 0.9999998828580714,
+   "ref_abs_max": 4.6294755935668945
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s02.out_cond",
+   "max_abs": 0.26554393768310547,
+   "rel_l2": 0.007874894479216436,
+   "cos": 0.9999690253671958,
+   "ref_abs_max": 14.728645324707031
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s02.out_uncond",
+   "max_abs": 0.17458534240722656,
+   "rel_l2": 0.003107943046619796,
+   "cos": 0.9999951704543185,
+   "ref_abs_max": 14.049236297607422
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s02.v",
+   "max_abs": 0.7936716079711914,
+   "rel_l2": 0.016648118945671937,
+   "cos": 0.9998618287770337,
+   "ref_abs_max": 23.45534896850586
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s02.x_next",
+   "max_abs": 0.00498652458190918,
+   "rel_l2": 0.0006392746196252905,
+   "cos": 0.9999997956640669,
+   "ref_abs_max": 4.598364353179932
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s03.out_cond",
+   "max_abs": 0.2533731460571289,
+   "rel_l2": 0.008161839368174053,
+   "cos": 0.9999668173658974,
+   "ref_abs_max": 16.021055221557617
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s03.out_uncond",
+   "max_abs": 0.12674999237060547,
+   "rel_l2": 0.0035464498113561495,
+   "cos": 0.9999939466606294,
+   "ref_abs_max": 15.877403259277344
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s03.v",
+   "max_abs": 0.8700544834136963,
+   "rel_l2": 0.021388426131548607,
+   "cos": 0.9997713937177073,
+   "ref_abs_max": 17.81443977355957
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s03.x_next",
+   "max_abs": 0.007477998733520508,
+   "rel_l2": 0.0008775759857302275,
+   "cos": 0.999999614940824,
+   "ref_abs_max": 4.551878929138184
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s04.out_cond",
+   "max_abs": 0.2577211856842041,
+   "rel_l2": 0.005614681233257363,
+   "cos": 0.9999842754554732,
+   "ref_abs_max": 15.936878204345703
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s04.out_uncond",
+   "max_abs": 0.16614267230033875,
+   "rel_l2": 0.0033051287039056027,
+   "cos": 0.9999945466029198,
+   "ref_abs_max": 15.918622970581055
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s04.v",
+   "max_abs": 0.6464719772338867,
+   "rel_l2": 0.013905456173169491,
+   "cos": 0.9999035918291764,
+   "ref_abs_max": 16.19045639038086
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s04.x_next",
+   "max_abs": 0.0075609683990478516,
+   "rel_l2": 0.0007539651936524014,
+   "cos": 0.9999997157693401,
+   "ref_abs_max": 4.549912929534912
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s05.out_cond",
+   "max_abs": 0.2593986988067627,
+   "rel_l2": 0.005609730016200325,
+   "cos": 0.9999842952149548,
+   "ref_abs_max": 15.911434173583984
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s05.out_uncond",
+   "max_abs": 0.2218480110168457,
+   "rel_l2": 0.004149362220758445,
+   "cos": 0.9999914671168892,
+   "ref_abs_max": 15.894125938415527
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s05.v",
+   "max_abs": 0.7765264511108398,
+   "rel_l2": 0.01367877332337728,
+   "cos": 0.9999064549969092,
+   "ref_abs_max": 17.16487693786621
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s05.x_next",
+   "max_abs": 0.010195016860961914,
+   "rel_l2": 0.0008515301235365961,
+   "cos": 0.999999637451248,
+   "ref_abs_max": 4.542840003967285
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s06.out_cond",
+   "max_abs": 0.28778743743896484,
+   "rel_l2": 0.005801461738516566,
+   "cos": 0.9999831747582377,
+   "ref_abs_max": 15.899747848510742
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s06.out_uncond",
+   "max_abs": 0.23782268166542053,
+   "rel_l2": 0.004666798166527827,
+   "cos": 0.9999891264155468,
+   "ref_abs_max": 15.853119850158691
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s06.v",
+   "max_abs": 0.6690526008605957,
+   "rel_l2": 0.012701670504890485,
+   "cos": 0.9999193327912211,
+   "ref_abs_max": 19.101726531982422
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s06.x_next",
+   "max_abs": 0.010217413306236267,
+   "rel_l2": 0.0008921845508540108,
+   "cos": 0.9999996020069414,
+   "ref_abs_max": 4.52354621887207
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s07.out_cond",
+   "max_abs": 0.29419082403182983,
+   "rel_l2": 0.0059128472766531515,
+   "cos": 0.9999825205403885,
+   "ref_abs_max": 15.918478965759277
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s07.out_uncond",
+   "max_abs": 0.3252655863761902,
+   "rel_l2": 0.005182102672091598,
+   "cos": 0.9999865749654447,
+   "ref_abs_max": 15.854081153869629
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s07.v",
+   "max_abs": 0.6244707703590393,
+   "rel_l2": 0.011429864261676782,
+   "cos": 0.9999346772813903,
+   "ref_abs_max": 19.432327270507812
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s07.x_next",
+   "max_abs": 0.011051449924707413,
+   "rel_l2": 0.0008948050895369394,
+   "cos": 0.9999995996645,
+   "ref_abs_max": 4.519024848937988
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s08.out_cond",
+   "max_abs": 0.30812084674835205,
+   "rel_l2": 0.006027561081928956,
+   "cos": 0.999981844987366,
+   "ref_abs_max": 15.9523286819458
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s08.out_uncond",
+   "max_abs": 0.33498895168304443,
+   "rel_l2": 0.005459670251570533,
+   "cos": 0.9999851175249586,
+   "ref_abs_max": 15.892061233520508
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s08.v",
+   "max_abs": 0.6681132316589355,
+   "rel_l2": 0.010418873392074555,
+   "cos": 0.9999457221083496,
+   "ref_abs_max": 19.194183349609375
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s08.x_next",
+   "max_abs": 0.013280868530273438,
+   "rel_l2": 0.0008975869934661305,
+   "cos": 0.9999995971755927,
+   "ref_abs_max": 4.656721115112305
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s09.out_cond",
+   "max_abs": 0.31872326135635376,
+   "rel_l2": 0.0061526499809661595,
+   "cos": 0.9999810754053429,
+   "ref_abs_max": 15.976971626281738
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s09.out_uncond",
+   "max_abs": 0.3171597719192505,
+   "rel_l2": 0.005798877394555289,
+   "cos": 0.9999831889771585,
+   "ref_abs_max": 15.929643630981445
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s09.v",
+   "max_abs": 0.50809645652771,
+   "rel_l2": 0.009487546887769283,
+   "cos": 0.9999550022665132,
+   "ref_abs_max": 18.74509048461914
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s09.x_next",
+   "max_abs": 0.011050701141357422,
+   "rel_l2": 0.0008889284648789976,
+   "cos": 0.9999996055361213,
+   "ref_abs_max": 4.810945987701416
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s10.out_cond",
+   "max_abs": 0.3323187828063965,
+   "rel_l2": 0.0062847013620135625,
+   "cos": 0.9999802522862196,
+   "ref_abs_max": 15.985987663269043
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s10.out_uncond",
+   "max_abs": 0.3292689323425293,
+   "rel_l2": 0.006093165411543962,
+   "cos": 0.9999814389900705,
+   "ref_abs_max": 15.95291519165039
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s10.v",
+   "max_abs": 0.47964411973953247,
+   "rel_l2": 0.008869026559575268,
+   "cos": 0.9999606702302244,
+   "ref_abs_max": 18.684476852416992
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s10.x_next",
+   "max_abs": 0.011341214179992676,
+   "rel_l2": 0.0009258598731150404,
+   "cos": 0.9999995816686795,
+   "ref_abs_max": 5.0256876945495605
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s11.out_cond",
+   "max_abs": 0.34473514556884766,
+   "rel_l2": 0.006395537868434082,
+   "cos": 0.9999795510079218,
+   "ref_abs_max": 15.985617637634277
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s11.out_uncond",
+   "max_abs": 0.35044825077056885,
+   "rel_l2": 0.006297289958973457,
+   "cos": 0.9999801746988409,
+   "ref_abs_max": 15.959802627563477
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s11.v",
+   "max_abs": 0.43152379989624023,
+   "rel_l2": 0.008505095798967814,
+   "cos": 0.9999638311306015,
+   "ref_abs_max": 18.513816833496094
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s11.x_next",
+   "max_abs": 0.01196134090423584,
+   "rel_l2": 0.0009511974048356089,
+   "cos": 0.99999956411005,
+   "ref_abs_max": 5.2414937019348145
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s12.out_cond",
+   "max_abs": 0.3878464698791504,
+   "rel_l2": 0.006581014314389411,
+   "cos": 0.9999783821254372,
+   "ref_abs_max": 15.979405403137207
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s12.out_uncond",
+   "max_abs": 0.4058213233947754,
+   "rel_l2": 0.006579823379942128,
+   "cos": 0.999978417121883,
+   "ref_abs_max": 15.960878372192383
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s12.v",
+   "max_abs": 0.4299430847167969,
+   "rel_l2": 0.008529301280909075,
+   "cos": 0.9999636250859774,
+   "ref_abs_max": 17.713565826416016
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s12.x_next",
+   "max_abs": 0.012555599212646484,
+   "rel_l2": 0.0009125935461847058,
+   "cos": 0.9999995944016732,
+   "ref_abs_max": 5.655080795288086
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s13.out_cond",
+   "max_abs": 0.49317312240600586,
+   "rel_l2": 0.006759275284405604,
+   "cos": 0.9999771586930943,
+   "ref_abs_max": 15.975133895874023
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s13.out_uncond",
+   "max_abs": 0.47929465770721436,
+   "rel_l2": 0.006816263553341408,
+   "cos": 0.9999767727687009,
+   "ref_abs_max": 15.963333129882812
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s13.v",
+   "max_abs": 0.5221047401428223,
+   "rel_l2": 0.008424907551624927,
+   "cos": 0.9999645113021618,
+   "ref_abs_max": 18.071430206298828
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s13.x_next",
+   "max_abs": 0.01599264144897461,
+   "rel_l2": 0.000891450100170955,
+   "cos": 0.9999996070576813,
+   "ref_abs_max": 6.108628749847412
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s14.out_cond",
+   "max_abs": 0.5996694564819336,
+   "rel_l2": 0.006994725914015329,
+   "cos": 0.9999755577643581,
+   "ref_abs_max": 15.966938972473145
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s14.out_uncond",
+   "max_abs": 0.5974249839782715,
+   "rel_l2": 0.007100719947110175,
+   "cos": 0.9999748168176751,
+   "ref_abs_max": 16.21092987060547
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s14.v",
+   "max_abs": 0.6041584014892578,
+   "rel_l2": 0.008581370439256457,
+   "cos": 0.9999631866231844,
+   "ref_abs_max": 18.60757827758789
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s14.x_next",
+   "max_abs": 0.019452810287475586,
+   "rel_l2": 0.0009017004278027242,
+   "cos": 0.9999995988283411,
+   "ref_abs_max": 6.60292387008667
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s15.out_cond",
+   "max_abs": 0.6883645057678223,
+   "rel_l2": 0.007269084643475748,
+   "cos": 0.9999735908600231,
+   "ref_abs_max": 15.962976455688477
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s15.out_uncond",
+   "max_abs": 0.7006945610046387,
+   "rel_l2": 0.007399765599948466,
+   "cos": 0.9999726322317162,
+   "ref_abs_max": 16.469106674194336
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s15.v",
+   "max_abs": 0.6637043952941895,
+   "rel_l2": 0.008889681160716069,
+   "cos": 0.9999604949192203,
+   "ref_abs_max": 19.212757110595703
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s15.x_next",
+   "max_abs": 0.022049427032470703,
+   "rel_l2": 0.0009464978506678637,
+   "cos": 0.9999995728139234,
+   "ref_abs_max": 7.142042636871338
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s16.out_cond",
+   "max_abs": 0.784456729888916,
+   "rel_l2": 0.007540053756717081,
+   "cos": 0.9999715743692827,
+   "ref_abs_max": 15.956138610839844
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s16.out_uncond",
+   "max_abs": 0.7836918830871582,
+   "rel_l2": 0.007761950507461322,
+   "cos": 0.999969878399114,
+   "ref_abs_max": 16.669349670410156
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s16.v",
+   "max_abs": 0.7859864234924316,
+   "rel_l2": 0.009191457856878405,
+   "cos": 0.9999577603040736,
+   "ref_abs_max": 19.93761444091797
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s16.x_next",
+   "max_abs": 0.02778148651123047,
+   "rel_l2": 0.0009952621265926552,
+   "cos": 0.9999995532676145,
+   "ref_abs_max": 7.728272914886475
+  },
+  {
+   "check": "dit_internal.time_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.time_embed",
+   "max_abs": 0.003710031509399414,
+   "rel_l2": 0.00031617785107411657,
+   "cos": 0.999999950127222,
+   "ref_abs_max": 7.4911699295043945
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.input_embed",
+   "max_abs": 0.168304443359375,
+   "rel_l2": 0.00038831569147382245,
+   "cos": 0.9999999341573655,
+   "ref_abs_max": 225.32754516601562
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.input_embed_uncond",
+   "max_abs": 0.168304443359375,
+   "rel_l2": 0.00037733112896197777,
+   "cos": 0.999999937226327,
+   "ref_abs_max": 225.32754516601562
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block00",
+   "max_abs": 0.9769496917724609,
+   "rel_l2": 0.0033682203559967628,
+   "cos": 0.9999943304458146,
+   "ref_abs_max": 133.56689453125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block01",
+   "max_abs": 1.193312644958496,
+   "rel_l2": 0.0064802552844476224,
+   "cos": 0.9999790246589815,
+   "ref_abs_max": 79.36256408691406
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block02",
+   "max_abs": 1.1957082748413086,
+   "rel_l2": 0.006770874532711205,
+   "cos": 0.9999770999045573,
+   "ref_abs_max": 87.73932647705078
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block03",
+   "max_abs": 0.7743420600891113,
+   "rel_l2": 0.006579577642026345,
+   "cos": 0.9999783752387651,
+   "ref_abs_max": 87.58316040039062
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block04",
+   "max_abs": 4.403498888015747,
+   "rel_l2": 0.007024012736080959,
+   "cos": 0.9999753490468134,
+   "ref_abs_max": 84.21985626220703
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block05",
+   "max_abs": 2.0116209983825684,
+   "rel_l2": 0.00700876471235729,
+   "cos": 0.9999754550134715,
+   "ref_abs_max": 85.26427459716797
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block06",
+   "max_abs": 1.8860787749290466,
+   "rel_l2": 0.007463441773400903,
+   "cos": 0.9999721629356303,
+   "ref_abs_max": 84.2839584350586
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block07",
+   "max_abs": 1.9527562856674194,
+   "rel_l2": 0.007713371569674077,
+   "cos": 0.9999702635420223,
+   "ref_abs_max": 85.04864501953125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block08",
+   "max_abs": 1.9699454307556152,
+   "rel_l2": 0.007968059535590925,
+   "cos": 0.9999682601065459,
+   "ref_abs_max": 85.14175415039062
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block09",
+   "max_abs": 2.4775390625,
+   "rel_l2": 0.005304381475138966,
+   "cos": 0.999985965284417,
+   "ref_abs_max": 4581.5224609375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block10",
+   "max_abs": 4.3662109375,
+   "rel_l2": 0.005785308801868659,
+   "cos": 0.9999833259157279,
+   "ref_abs_max": 5231.6337890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block11",
+   "max_abs": 4.56689453125,
+   "rel_l2": 0.006366405305163966,
+   "cos": 0.9999797845006242,
+   "ref_abs_max": 5631.43310546875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block12",
+   "max_abs": 5.9033203125,
+   "rel_l2": 0.006754017868824616,
+   "cos": 0.9999772117190865,
+   "ref_abs_max": 6110.0966796875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block13",
+   "max_abs": 6.021484375,
+   "rel_l2": 0.007569287873168979,
+   "cos": 0.9999713534539182,
+   "ref_abs_max": 6493.978515625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block14",
+   "max_abs": 5.486328125,
+   "rel_l2": 0.007380853463997402,
+   "cos": 0.9999727628865496,
+   "ref_abs_max": 7150.513671875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block15",
+   "max_abs": 5.304534912109375,
+   "rel_l2": 0.010907938662925292,
+   "cos": 0.9999405180229142,
+   "ref_abs_max": 7370.90087890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block16",
+   "max_abs": 13.7259521484375,
+   "rel_l2": 0.011205164012163111,
+   "cos": 0.9999372467831253,
+   "ref_abs_max": 8502.498046875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block17",
+   "max_abs": 17.60791015625,
+   "rel_l2": 0.016800690479796324,
+   "cos": 0.9998589553107037,
+   "ref_abs_max": 9257.6865234375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block18",
+   "max_abs": 16.33734130859375,
+   "rel_l2": 0.019282286962563854,
+   "cos": 0.9998141200760726,
+   "ref_abs_max": 9198.439453125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block19",
+   "max_abs": 15.07403564453125,
+   "rel_l2": 0.027608784610483363,
+   "cos": 0.9996188510985855,
+   "ref_abs_max": 9059.7041015625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block20",
+   "max_abs": 12.05523681640625,
+   "rel_l2": 0.030878760646861084,
+   "cos": 0.9995232030574903,
+   "ref_abs_max": 8781.9697265625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.block21",
+   "max_abs": 8.312623977661133,
+   "rel_l2": 0.03157378553665672,
+   "cos": 0.9995015464714052,
+   "ref_abs_max": 8497.658203125
+  },
+  {
+   "check": "dit_internal.norm_out",
+   "case": "en-short",
+   "tensor": "c0.dit_internal.s16.norm_out",
+   "max_abs": 0.5249576568603516,
+   "rel_l2": 0.023805172592778128,
+   "cos": 0.9997166252471338,
+   "ref_abs_max": 19.671327590942383
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s17.out_cond",
+   "max_abs": 0.8335809707641602,
+   "rel_l2": 0.007858175371722667,
+   "cos": 0.9999691403179862,
+   "ref_abs_max": 15.950111389160156
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s17.out_uncond",
+   "max_abs": 0.8263263702392578,
+   "rel_l2": 0.008131683755915284,
+   "cos": 0.9999669551611696,
+   "ref_abs_max": 16.826053619384766
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s17.v",
+   "max_abs": 0.8480901718139648,
+   "rel_l2": 0.009577041637718602,
+   "cos": 0.9999541540521913,
+   "ref_abs_max": 20.719161987304688
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s17.x_next",
+   "max_abs": 0.03182840347290039,
+   "rel_l2": 0.001047659861941632,
+   "cos": 0.9999995266348071,
+   "ref_abs_max": 8.374770164489746
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s18.out_cond",
+   "max_abs": 0.8676939010620117,
+   "rel_l2": 0.00817604575107471,
+   "cos": 0.9999665839310841,
+   "ref_abs_max": 15.948019027709961
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s18.out_uncond",
+   "max_abs": 0.8717734813690186,
+   "rel_l2": 0.008524590465777538,
+   "cos": 0.9999636831028254,
+   "ref_abs_max": 16.921377182006836
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s18.v",
+   "max_abs": 0.8941478729248047,
+   "rel_l2": 0.010018700574959285,
+   "cos": 0.9999498116618859,
+   "ref_abs_max": 21.71516227722168
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s18.x_next",
+   "max_abs": 0.03660011291503906,
+   "rel_l2": 0.0009807313207844458,
+   "cos": 0.9999995473867636,
+   "ref_abs_max": 9.215015411376953
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s19.out_cond",
+   "max_abs": 0.8735570907592773,
+   "rel_l2": 0.008522132749107224,
+   "cos": 0.9999636892938671,
+   "ref_abs_max": 15.942084312438965
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s19.out_uncond",
+   "max_abs": 0.8923218250274658,
+   "rel_l2": 0.008911351276129824,
+   "cos": 0.9999602961479347,
+   "ref_abs_max": 16.883651733398438
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s19.v",
+   "max_abs": 0.9839529991149902,
+   "rel_l2": 0.01049891978649493,
+   "cos": 0.9999448905228219,
+   "ref_abs_max": 22.76326560974121
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s19.x_next",
+   "max_abs": 0.03977370262145996,
+   "rel_l2": 0.0009669407744465478,
+   "cos": 0.9999995454668363,
+   "ref_abs_max": 10.128485679626465
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s20.out_cond",
+   "max_abs": 0.8962421417236328,
+   "rel_l2": 0.008925220935519267,
+   "cos": 0.9999601751601113,
+   "ref_abs_max": 15.938835144042969
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s20.out_uncond",
+   "max_abs": 0.9067294597625732,
+   "rel_l2": 0.009358242412824867,
+   "cos": 0.9999562136663582,
+   "ref_abs_max": 16.638395309448242
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s20.v",
+   "max_abs": 1.0331535339355469,
+   "rel_l2": 0.011114454071506684,
+   "cos": 0.999938233639274,
+   "ref_abs_max": 23.80373764038086
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s20.x_next",
+   "max_abs": 0.04411005973815918,
+   "rel_l2": 0.0009679971451633363,
+   "cos": 0.99999953422647,
+   "ref_abs_max": 11.10763931274414
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s21.out_cond",
+   "max_abs": 0.9500079154968262,
+   "rel_l2": 0.009332017936565599,
+   "cos": 0.9999564557873918,
+   "ref_abs_max": 15.940305709838867
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s21.out_uncond",
+   "max_abs": 0.922008752822876,
+   "rel_l2": 0.009848047649263893,
+   "cos": 0.9999515078270396,
+   "ref_abs_max": 16.16473388671875
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s21.v",
+   "max_abs": 1.0888352394104004,
+   "rel_l2": 0.011846165311692549,
+   "cos": 0.9999298322956829,
+   "ref_abs_max": 24.621442794799805
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s21.x_next",
+   "max_abs": 0.04671525955200195,
+   "rel_l2": 0.0010981389212987832,
+   "cos": 0.99999949392697,
+   "ref_abs_max": 12.13226318359375
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s22.out_cond",
+   "max_abs": 1.0130786895751953,
+   "rel_l2": 0.00980231003519189,
+   "cos": 0.9999519678730275,
+   "ref_abs_max": 15.942010879516602
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s22.out_uncond",
+   "max_abs": 1.0334267616271973,
+   "rel_l2": 0.010384774946798542,
+   "cos": 0.999946111853256,
+   "ref_abs_max": 15.949295043945312
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s22.v",
+   "max_abs": 1.0488262176513672,
+   "rel_l2": 0.012710896942704364,
+   "cos": 0.9999192133038017,
+   "ref_abs_max": 24.886463165283203
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s22.x_next",
+   "max_abs": 0.04349660873413086,
+   "rel_l2": 0.0012128526396696078,
+   "cos": 0.9999994556167692,
+   "ref_abs_max": 13.170828819274902
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s23.out_cond",
+   "max_abs": 1.1522297859191895,
+   "rel_l2": 0.010327367324041162,
+   "cos": 0.9999466753736046,
+   "ref_abs_max": 15.939687728881836
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s23.out_uncond",
+   "max_abs": 1.1559481620788574,
+   "rel_l2": 0.01096587616124894,
+   "cos": 0.9999398951325944,
+   "ref_abs_max": 16.437292098999023
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s23.v",
+   "max_abs": 1.1447930335998535,
+   "rel_l2": 0.0134555734547693,
+   "cos": 0.9999094701797673,
+   "ref_abs_max": 24.804595947265625
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s23.x_next",
+   "max_abs": 0.05100560188293457,
+   "rel_l2": 0.0010262739980667606,
+   "cos": 0.9999994761783753,
+   "ref_abs_max": 14.184985160827637
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s24.out_cond",
+   "max_abs": 1.285534381866455,
+   "rel_l2": 0.010989487052781664,
+   "cos": 0.9999396264615544,
+   "ref_abs_max": 15.930749893188477
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s24.out_uncond",
+   "max_abs": 1.250258445739746,
+   "rel_l2": 0.011574524271362305,
+   "cos": 0.9999330160406743,
+   "ref_abs_max": 17.79103660583496
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s24.v",
+   "max_abs": 1.356086254119873,
+   "rel_l2": 0.014254159040916266,
+   "cos": 0.9998984165444692,
+   "ref_abs_max": 25.263317108154297
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s24.x_next",
+   "max_abs": 0.0625150203704834,
+   "rel_l2": 0.001051130391557514,
+   "cos": 0.9999994608102375,
+   "ref_abs_max": 15.162369728088379
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s25.out_cond",
+   "max_abs": 1.3937792778015137,
+   "rel_l2": 0.01176141440466038,
+   "cos": 0.9999308324049965,
+   "ref_abs_max": 15.914502143859863
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s25.out_uncond",
+   "max_abs": 1.3137867450714111,
+   "rel_l2": 0.012230938239713033,
+   "cos": 0.9999252051036932,
+   "ref_abs_max": 19.021085739135742
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s25.v",
+   "max_abs": 1.5537643432617188,
+   "rel_l2": 0.015043736884022814,
+   "cos": 0.9998868415714615,
+   "ref_abs_max": 25.066471099853516
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s25.x_next",
+   "max_abs": 0.07147812843322754,
+   "rel_l2": 0.0011003496765958152,
+   "cos": 0.9999994341508737,
+   "ref_abs_max": 16.137821197509766
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s26.out_cond",
+   "max_abs": 1.4810056686401367,
+   "rel_l2": 0.012803255391344547,
+   "cos": 0.9999180364651274,
+   "ref_abs_max": 15.88471794128418
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s26.out_uncond",
+   "max_abs": 1.4428186416625977,
+   "rel_l2": 0.013085823221190918,
+   "cos": 0.9999143866836019,
+   "ref_abs_max": 19.930400848388672
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s26.v",
+   "max_abs": 1.7384119033813477,
+   "rel_l2": 0.015934699761121416,
+   "cos": 0.9998730413868713,
+   "ref_abs_max": 25.63280487060547
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s26.x_next",
+   "max_abs": 0.08238530158996582,
+   "rel_l2": 0.0010854936660866813,
+   "cos": 0.999999414862489,
+   "ref_abs_max": 17.137670516967773
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s27.out_cond",
+   "max_abs": 1.7353787422180176,
+   "rel_l2": 0.014222437731579211,
+   "cos": 0.9998988685107263,
+   "ref_abs_max": 15.825815200805664
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s27.out_uncond",
+   "max_abs": 1.7267264127731323,
+   "rel_l2": 0.014429810720525118,
+   "cos": 0.9998959199591448,
+   "ref_abs_max": 19.750286102294922
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s27.v",
+   "max_abs": 1.834028720855713,
+   "rel_l2": 0.01716665129906388,
+   "cos": 0.9998526461931853,
+   "ref_abs_max": 25.23891258239746
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s27.x_next",
+   "max_abs": 0.08861207962036133,
+   "rel_l2": 0.0011282535855231845,
+   "cos": 0.9999993640607501,
+   "ref_abs_max": 18.141721725463867
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s28.out_cond",
+   "max_abs": 2.1474406719207764,
+   "rel_l2": 0.016222815828677663,
+   "cos": 0.9998684508969917,
+   "ref_abs_max": 15.742037773132324
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s28.out_uncond",
+   "max_abs": 2.109767436981201,
+   "rel_l2": 0.0162938345561873,
+   "cos": 0.9998672803032045,
+   "ref_abs_max": 19.003236770629883
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s28.v",
+   "max_abs": 3.0347609519958496,
+   "rel_l2": 0.019600899615262627,
+   "cos": 0.9998079766133666,
+   "ref_abs_max": 26.88963508605957
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s28.x_next",
+   "max_abs": 0.14721012115478516,
+   "rel_l2": 0.0012561533744205509,
+   "cos": 0.9999992112442339,
+   "ref_abs_max": 19.085168838500977
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s29.out_cond",
+   "max_abs": 2.4515013694763184,
+   "rel_l2": 0.019019742106383915,
+   "cos": 0.9998191404372162,
+   "ref_abs_max": 15.635848999023438
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s29.out_uncond",
+   "max_abs": 2.4283621311187744,
+   "rel_l2": 0.018746113032191307,
+   "cos": 0.9998243100439075,
+   "ref_abs_max": 18.850555419921875
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s29.v",
+   "max_abs": 2.7106897830963135,
+   "rel_l2": 0.022693368073250526,
+   "cos": 0.9997424921680519,
+   "ref_abs_max": 28.870586395263672
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s29.x_next",
+   "max_abs": 0.13248920440673828,
+   "rel_l2": 0.0014406630564866363,
+   "cos": 0.999998975926891,
+   "ref_abs_max": 19.973752975463867
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s30.out_cond",
+   "max_abs": 2.848813533782959,
+   "rel_l2": 0.02261581873207466,
+   "cos": 0.9997442367602581,
+   "ref_abs_max": 17.273056030273438
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s30.out_uncond",
+   "max_abs": 2.8123356103897095,
+   "rel_l2": 0.02215445884857238,
+   "cos": 0.9997545599070756,
+   "ref_abs_max": 18.00191879272461
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s30.v",
+   "max_abs": 4.227328300476074,
+   "rel_l2": 0.02811948250105167,
+   "cos": 0.9996046402833603,
+   "ref_abs_max": 29.58233642578125
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s30.x_next",
+   "max_abs": 0.2091875672340393,
+   "rel_l2": 0.0017986406333762677,
+   "cos": 0.9999984880636772,
+   "ref_abs_max": 20.836645126342773
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s31.out_cond",
+   "max_abs": 3.3068938851356506,
+   "rel_l2": 0.023773385743990356,
+   "cos": 0.9997173744644997,
+   "ref_abs_max": 17.63062858581543
+  },
+  {
+   "check": "dit.out",
+   "case": "en-short",
+   "tensor": "c0.dit.s31.out_uncond",
+   "max_abs": 3.227270245552063,
+   "rel_l2": 0.022894463270333152,
+   "cos": 0.9997378910561207,
+   "ref_abs_max": 16.052473068237305
+  },
+  {
+   "check": "dit.v",
+   "case": "en-short",
+   "tensor": "c0.dit.s31.v",
+   "max_abs": 3.766081690788269,
+   "rel_l2": 0.029081499258015665,
+   "cos": 0.9995770552050144,
+   "ref_abs_max": 40.275482177734375
+  },
+  {
+   "check": "dit.x_next",
+   "case": "en-short",
+   "tensor": "c0.dit.s31.x_next",
+   "max_abs": 0.16897279024124146,
+   "rel_l2": 0.0016065836634127884,
+   "cos": 0.9999987348708735,
+   "ref_abs_max": 12.614252090454102
+  },
+  {
+   "check": "plan.t",
+   "case": "en-short",
+   "tensor": "c0.plan.t",
+   "max_abs": 0.00048828125,
+   "rel_l2": 0.0004332562461115098,
+   "cos": 0.9999999077730573,
+   "ref_abs_max": 1.0
+  },
+  {
+   "check": "mel_out.free_running",
+   "case": "en-short",
+   "tensor": "c0.mel_out",
+   "max_abs": 4.410796284675598,
+   "rel_l2": 0.07055441396090409,
+   "cos": 0.9975531336164416,
+   "ref_abs_max": 12.614252090454102
+  },
+  {
+   "check": "final.free_running",
+   "case": "en-short",
+   "tensor": "final.wav",
+   "max_abs": 1.7097341418266296,
+   "rel_l2": 0.9106029797698659,
+   "cos": 0.5836527347788182,
+   "ref_abs_max": 1.2507245540618896
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s00.out_cond",
+   "max_abs": 0.23944664001464844,
+   "rel_l2": 0.007806673252089115,
+   "cos": 0.9999695748749464,
+   "ref_abs_max": 12.932483673095703
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s00.out_uncond",
+   "max_abs": 0.04400491714477539,
+   "rel_l2": 0.0008833842732752842,
+   "cos": 0.9999996113934739,
+   "ref_abs_max": 12.668383598327637
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s00.v",
+   "max_abs": 0.7331619262695312,
+   "rel_l2": 0.011370096356642913,
+   "cos": 0.999935424676113,
+   "ref_abs_max": 27.659164428710938
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s00.x_next",
+   "max_abs": 0.0030159950256347656,
+   "rel_l2": 0.000300432597305483,
+   "cos": 0.9999999548752222,
+   "ref_abs_max": 4.561130523681641
+  },
+  {
+   "check": "dit_internal.time_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.time_embed",
+   "max_abs": 0.0009272098541259766,
+   "rel_l2": 0.0001678255480677787,
+   "cos": 0.9999999859625656,
+   "ref_abs_max": 4.1956868171691895
+  },
+  {
+   "check": "dit_internal.text_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.text_embed",
+   "max_abs": 0.00406646728515625,
+   "rel_l2": 0.0008610874553291022,
+   "cos": 0.9999996317360929,
+   "ref_abs_max": 5.022609710693359
+  },
+  {
+   "check": "dit_internal.text_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.text_embed_uncond",
+   "max_abs": 0.004384279251098633,
+   "rel_l2": 0.001512406907103325,
+   "cos": 0.9999988649687521,
+   "ref_abs_max": 2.9172756671905518
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.input_embed",
+   "max_abs": 0.036147236824035645,
+   "rel_l2": 0.0004716982935135422,
+   "cos": 0.9999998888275968,
+   "ref_abs_max": 42.84307098388672
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.input_embed_uncond",
+   "max_abs": 0.015890121459960938,
+   "rel_l2": 0.0004125678512610815,
+   "cos": 0.9999999154436713,
+   "ref_abs_max": 17.997413635253906
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block00",
+   "max_abs": 0.18786001205444336,
+   "rel_l2": 0.0010690215003133156,
+   "cos": 0.9999994300645748,
+   "ref_abs_max": 58.615421295166016
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block01",
+   "max_abs": 0.4751443862915039,
+   "rel_l2": 0.0034405121105034694,
+   "cos": 0.9999940823069625,
+   "ref_abs_max": 62.14435958862305
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block02",
+   "max_abs": 0.46540045738220215,
+   "rel_l2": 0.0034413532352121495,
+   "cos": 0.9999940787122851,
+   "ref_abs_max": 64.99295043945312
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block03",
+   "max_abs": 0.4182242155075073,
+   "rel_l2": 0.0033075940521363504,
+   "cos": 0.9999945298991111,
+   "ref_abs_max": 63.39807891845703
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block04",
+   "max_abs": 9.024683356285095,
+   "rel_l2": 0.057070615712838675,
+   "cos": 0.9983713250763256,
+   "ref_abs_max": 55.76021194458008
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block05",
+   "max_abs": 9.419930458068848,
+   "rel_l2": 0.0531094809597578,
+   "cos": 0.9985895850191362,
+   "ref_abs_max": 55.97517776489258
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block06",
+   "max_abs": 9.534308910369873,
+   "rel_l2": 0.05205523399707368,
+   "cos": 0.9986450184533464,
+   "ref_abs_max": 56.39078903198242
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block07",
+   "max_abs": 9.854541778564453,
+   "rel_l2": 0.04841784813042854,
+   "cos": 0.9988276957489028,
+   "ref_abs_max": 58.8015251159668
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block08",
+   "max_abs": 9.559313297271729,
+   "rel_l2": 0.04699060842941487,
+   "cos": 0.9988957453727151,
+   "ref_abs_max": 61.42726516723633
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block09",
+   "max_abs": 8.640428066253662,
+   "rel_l2": 0.04412982845846724,
+   "cos": 0.9990259438433765,
+   "ref_abs_max": 513.8360595703125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block10",
+   "max_abs": 10.086745738983154,
+   "rel_l2": 0.0432622629928996,
+   "cos": 0.9990638748361131,
+   "ref_abs_max": 695.9103393554688
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block11",
+   "max_abs": 16.507368683815002,
+   "rel_l2": 0.04430158254636218,
+   "cos": 0.999018355002748,
+   "ref_abs_max": 798.4826049804688
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block12",
+   "max_abs": 32.20138168334961,
+   "rel_l2": 0.052707641308777836,
+   "cos": 0.9986104548051291,
+   "ref_abs_max": 893.2186279296875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block13",
+   "max_abs": 39.346351623535156,
+   "rel_l2": 0.06072753302114104,
+   "cos": 0.9981557017653153,
+   "ref_abs_max": 965.7579956054688
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block14",
+   "max_abs": 52.94590950012207,
+   "rel_l2": 0.06505471011656458,
+   "cos": 0.9978833663594339,
+   "ref_abs_max": 1141.77587890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block15",
+   "max_abs": 42.007774353027344,
+   "rel_l2": 0.06621697663045865,
+   "cos": 0.9978076280749061,
+   "ref_abs_max": 1228.8046875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block16",
+   "max_abs": 42.33610588312149,
+   "rel_l2": 0.0623695830422666,
+   "cos": 0.9980546973899521,
+   "ref_abs_max": 1681.4404296875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block17",
+   "max_abs": 25.769332885742188,
+   "rel_l2": 0.05603563806826003,
+   "cos": 0.9984300265528615,
+   "ref_abs_max": 2001.802734375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block18",
+   "max_abs": 30.234233856201172,
+   "rel_l2": 0.05540916944894748,
+   "cos": 0.9984648373865032,
+   "ref_abs_max": 1959.2685546875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block19",
+   "max_abs": 26.304508209228516,
+   "rel_l2": 0.050619600634406556,
+   "cos": 0.9987187605363287,
+   "ref_abs_max": 1888.6380615234375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block20",
+   "max_abs": 27.976760864257812,
+   "rel_l2": 0.04581138824183361,
+   "cos": 0.998950558154552,
+   "ref_abs_max": 1809.762451171875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.block21",
+   "max_abs": 27.92540740966797,
+   "rel_l2": 0.040548528677372415,
+   "cos": 0.999177833792336,
+   "ref_abs_max": 1704.4964599609375
+  },
+  {
+   "check": "dit_internal.norm_out",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s00.norm_out",
+   "max_abs": 2.0573909282684326,
+   "rel_l2": 0.031205815652058582,
+   "cos": 0.9995131095993118,
+   "ref_abs_max": 16.3385066986084
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s01.out_cond",
+   "max_abs": 0.22063589096069336,
+   "rel_l2": 0.007648948251588013,
+   "cos": 0.9999707834660787,
+   "ref_abs_max": 13.278890609741211
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s01.out_uncond",
+   "max_abs": 0.042560577392578125,
+   "rel_l2": 0.0011825521899820524,
+   "cos": 0.9999993480285928,
+   "ref_abs_max": 12.507019996643066
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s01.v",
+   "max_abs": 0.6704087257385254,
+   "rel_l2": 0.011011060032524063,
+   "cos": 0.999939808913188,
+   "ref_abs_max": 28.32444953918457
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s01.x_next",
+   "max_abs": 0.0034737586975097656,
+   "rel_l2": 0.0003543935022302837,
+   "cos": 0.9999999372140855,
+   "ref_abs_max": 4.5511674880981445
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s02.out_cond",
+   "max_abs": 0.30366307497024536,
+   "rel_l2": 0.013132205759842289,
+   "cos": 0.9999147143940513,
+   "ref_abs_max": 13.787518501281738
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s02.out_uncond",
+   "max_abs": 0.08211326599121094,
+   "rel_l2": 0.003528580427709929,
+   "cos": 0.9999941233638252,
+   "ref_abs_max": 12.453444480895996
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s02.v",
+   "max_abs": 0.9301905035972595,
+   "rel_l2": 0.019815774944557718,
+   "cos": 0.9998072459672847,
+   "ref_abs_max": 25.385700225830078
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s02.x_next",
+   "max_abs": 0.00583803653717041,
+   "rel_l2": 0.000632215923939919,
+   "cos": 0.999999800163499,
+   "ref_abs_max": 4.51865816116333
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s03.out_cond",
+   "max_abs": 0.3194628953933716,
+   "rel_l2": 0.01178270656476821,
+   "cos": 0.9999305815938524,
+   "ref_abs_max": 14.33561897277832
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s03.out_uncond",
+   "max_abs": 0.11865568161010742,
+   "rel_l2": 0.004468396697622023,
+   "cos": 0.9999900265731084,
+   "ref_abs_max": 15.022517204284668
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s03.v",
+   "max_abs": 0.9506778717041016,
+   "rel_l2": 0.024244361453313216,
+   "cos": 0.9997062068603932,
+   "ref_abs_max": 17.978395462036133
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s03.x_next",
+   "max_abs": 0.00796934962272644,
+   "rel_l2": 0.0008070265614411502,
+   "cos": 0.9999996743544514,
+   "ref_abs_max": 4.510625839233398
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s04.out_cond",
+   "max_abs": 0.357401043176651,
+   "rel_l2": 0.011863335754243106,
+   "cos": 0.9999296587137126,
+   "ref_abs_max": 14.345651626586914
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s04.out_uncond",
+   "max_abs": 0.15590810775756836,
+   "rel_l2": 0.006772186019480552,
+   "cos": 0.999977069957888,
+   "ref_abs_max": 14.399203300476074
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s04.v",
+   "max_abs": 1.082892894744873,
+   "rel_l2": 0.024190664058563575,
+   "cos": 0.9997077521898889,
+   "ref_abs_max": 17.125396728515625
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s04.x_next",
+   "max_abs": 0.011820554733276367,
+   "rel_l2": 0.0009672362138943857,
+   "cos": 0.9999995322328253,
+   "ref_abs_max": 4.512768268585205
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s05.out_cond",
+   "max_abs": 0.44498252868652344,
+   "rel_l2": 0.010123464663101907,
+   "cos": 0.9999487569965503,
+   "ref_abs_max": 14.419726371765137
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s05.out_uncond",
+   "max_abs": 0.23474299907684326,
+   "rel_l2": 0.007217542703872283,
+   "cos": 0.9999740614296214,
+   "ref_abs_max": 14.343415260314941
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s05.v",
+   "max_abs": 0.9481498003005981,
+   "rel_l2": 0.020371721258883042,
+   "cos": 0.9997929858769077,
+   "ref_abs_max": 17.479835510253906
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s05.x_next",
+   "max_abs": 0.012374460697174072,
+   "rel_l2": 0.0009535703267914687,
+   "cos": 0.9999995453683282,
+   "ref_abs_max": 4.519642353057861
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s06.out_cond",
+   "max_abs": 0.49831438064575195,
+   "rel_l2": 0.008712659765341727,
+   "cos": 0.9999620549887196,
+   "ref_abs_max": 14.509106636047363
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s06.out_uncond",
+   "max_abs": 0.3453875780105591,
+   "rel_l2": 0.007886899384570366,
+   "cos": 0.9999689558473741,
+   "ref_abs_max": 14.470047950744629
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s06.v",
+   "max_abs": 0.9302096366882324,
+   "rel_l2": 0.016342085183546632,
+   "cos": 0.9998664599559982,
+   "ref_abs_max": 17.169414520263672
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s06.x_next",
+   "max_abs": 0.014366298913955688,
+   "rel_l2": 0.00086781050380565,
+   "cos": 0.9999996234593316,
+   "ref_abs_max": 4.5505757331848145
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s07.out_cond",
+   "max_abs": 0.5714947730302811,
+   "rel_l2": 0.00943761271912885,
+   "cos": 0.9999554805929979,
+   "ref_abs_max": 14.57325553894043
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s07.out_uncond",
+   "max_abs": 0.4124559164047241,
+   "rel_l2": 0.008861666940898101,
+   "cos": 0.9999607537905881,
+   "ref_abs_max": 14.547070503234863
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s07.v",
+   "max_abs": 0.8895725011825562,
+   "rel_l2": 0.016153969381883,
+   "cos": 0.999869531076635,
+   "ref_abs_max": 16.66100311279297
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s07.x_next",
+   "max_abs": 0.01567363739013672,
+   "rel_l2": 0.0009351234199563897,
+   "cos": 0.9999995627762198,
+   "ref_abs_max": 4.6284685134887695
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s08.out_cond",
+   "max_abs": 0.5647299885749817,
+   "rel_l2": 0.010337348715347926,
+   "cos": 0.9999466570502635,
+   "ref_abs_max": 14.6174898147583
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s08.out_uncond",
+   "max_abs": 0.46188950538635254,
+   "rel_l2": 0.009524630206535597,
+   "cos": 0.9999548195883242,
+   "ref_abs_max": 14.600459098815918
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s08.v",
+   "max_abs": 0.8392891883850098,
+   "rel_l2": 0.01560610117023753,
+   "cos": 0.9998782174332577,
+   "ref_abs_max": 16.095760345458984
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s08.x_next",
+   "max_abs": 0.01631307601928711,
+   "rel_l2": 0.0009839370785272488,
+   "cos": 0.9999995159638413,
+   "ref_abs_max": 4.818385601043701
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s09.out_cond",
+   "max_abs": 0.5529887974262238,
+   "rel_l2": 0.010981236110265472,
+   "cos": 0.9999397608306776,
+   "ref_abs_max": 14.651104927062988
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s09.out_uncond",
+   "max_abs": 0.49878761172294617,
+   "rel_l2": 0.010293512944955608,
+   "cos": 0.999947049498884,
+   "ref_abs_max": 14.632499694824219
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s09.v",
+   "max_abs": 0.7144017219543457,
+   "rel_l2": 0.015127033877035916,
+   "cos": 0.9998856379980733,
+   "ref_abs_max": 15.77609920501709
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s09.x_next",
+   "max_abs": 0.015109062194824219,
+   "rel_l2": 0.0010350488635912714,
+   "cos": 0.9999994644298815,
+   "ref_abs_max": 5.055895805358887
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s10.out_cond",
+   "max_abs": 0.5778218507766724,
+   "rel_l2": 0.01177136396344827,
+   "cos": 0.9999307620115164,
+   "ref_abs_max": 14.675310134887695
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s10.out_uncond",
+   "max_abs": 0.5884113311767578,
+   "rel_l2": 0.011187076631930144,
+   "cos": 0.99993744200298,
+   "ref_abs_max": 14.65613079071045
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s10.v",
+   "max_abs": 0.8957027196884155,
+   "rel_l2": 0.01514769179949112,
+   "cos": 0.9998853280195064,
+   "ref_abs_max": 15.687823295593262
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s10.x_next",
+   "max_abs": 0.021044492721557617,
+   "rel_l2": 0.0011402094457162871,
+   "cos": 0.9999993551576964,
+   "ref_abs_max": 5.3060736656188965
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s11.out_cond",
+   "max_abs": 0.7141381502151489,
+   "rel_l2": 0.01266402440396059,
+   "cos": 0.9999198657205698,
+   "ref_abs_max": 14.687224388122559
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s11.out_uncond",
+   "max_abs": 0.5672153234481812,
+   "rel_l2": 0.012031833908645675,
+   "cos": 0.9999276640346869,
+   "ref_abs_max": 14.851134300231934
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s11.v",
+   "max_abs": 1.0196198225021362,
+   "rel_l2": 0.016026243091046336,
+   "cos": 0.9998715909375875,
+   "ref_abs_max": 16.16217613220215
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s11.x_next",
+   "max_abs": 0.026909589767456055,
+   "rel_l2": 0.0012737467396886808,
+   "cos": 0.9999991926605972,
+   "ref_abs_max": 5.676931858062744
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s12.out_cond",
+   "max_abs": 0.8448638916015625,
+   "rel_l2": 0.013449811776361707,
+   "cos": 0.9999096793686806,
+   "ref_abs_max": 14.695693016052246
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s12.out_uncond",
+   "max_abs": 0.6727423667907715,
+   "rel_l2": 0.012973541497964333,
+   "cos": 0.9999161538256426,
+   "ref_abs_max": 15.101247787475586
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s12.v",
+   "max_abs": 1.1891069412231445,
+   "rel_l2": 0.01686285640969733,
+   "cos": 0.9998578725838222,
+   "ref_abs_max": 16.693960189819336
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s12.x_next",
+   "max_abs": 0.03294849395751953,
+   "rel_l2": 0.001371203955863019,
+   "cos": 0.9999990657154881,
+   "ref_abs_max": 6.077508926391602
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s13.out_cond",
+   "max_abs": 0.9182882308959961,
+   "rel_l2": 0.014073085646720999,
+   "cos": 0.9999009733712142,
+   "ref_abs_max": 14.703279495239258
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s13.out_uncond",
+   "max_abs": 0.76615309715271,
+   "rel_l2": 0.01372316727217093,
+   "cos": 0.9999058329124768,
+   "ref_abs_max": 15.338557243347168
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s13.v",
+   "max_abs": 1.2225584983825684,
+   "rel_l2": 0.01724647476616993,
+   "cos": 0.9998512802571946,
+   "ref_abs_max": 17.255207061767578
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s13.x_next",
+   "max_abs": 0.03737211227416992,
+   "rel_l2": 0.0014476552454782852,
+   "cos": 0.9999989557885444,
+   "ref_abs_max": 6.514066219329834
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s14.out_cond",
+   "max_abs": 0.9001426696777344,
+   "rel_l2": 0.01469178300896524,
+   "cos": 0.9998920701429094,
+   "ref_abs_max": 14.709274291992188
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s14.out_uncond",
+   "max_abs": 0.8256196975708008,
+   "rel_l2": 0.014591957896220253,
+   "cos": 0.9998935342421227,
+   "ref_abs_max": 15.50153636932373
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s14.v",
+   "max_abs": 1.13438081741333,
+   "rel_l2": 0.018041898364473993,
+   "cos": 0.9998372317049503,
+   "ref_abs_max": 18.225772857666016
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s14.x_next",
+   "max_abs": 0.037624359130859375,
+   "rel_l2": 0.0015453594650656174,
+   "cos": 0.9999988070555622,
+   "ref_abs_max": 6.96129035949707
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s15.out_cond",
+   "max_abs": 0.9048347473144531,
+   "rel_l2": 0.0152801373607339,
+   "cos": 0.999883252045211,
+   "ref_abs_max": 14.712837219238281
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s15.out_uncond",
+   "max_abs": 0.9143252372741699,
+   "rel_l2": 0.015467988256714688,
+   "cos": 0.9998803639260619,
+   "ref_abs_max": 15.588711738586426
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s15.v",
+   "max_abs": 1.3028197288513184,
+   "rel_l2": 0.01915640016731592,
+   "cos": 0.9998165004347811,
+   "ref_abs_max": 19.17055892944336
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s15.x_next",
+   "max_abs": 0.04453480243682861,
+   "rel_l2": 0.0016684690671368008,
+   "cos": 0.9999986153449189,
+   "ref_abs_max": 7.407939910888672
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s16.out_cond",
+   "max_abs": 1.018472671508789,
+   "rel_l2": 0.015835768202873576,
+   "cos": 0.9998746408396525,
+   "ref_abs_max": 14.716801643371582
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s16.out_uncond",
+   "max_abs": 0.9529309272766113,
+   "rel_l2": 0.016335880199457604,
+   "cos": 0.9998666492369901,
+   "ref_abs_max": 15.650848388671875
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s16.v",
+   "max_abs": 1.8689184188842773,
+   "rel_l2": 0.020585439444614,
+   "cos": 0.9997881544811008,
+   "ref_abs_max": 19.668018341064453
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s16.x_next",
+   "max_abs": 0.06553101539611816,
+   "rel_l2": 0.0018061409632123984,
+   "cos": 0.9999984017568517,
+   "ref_abs_max": 7.922704696655273
+  },
+  {
+   "check": "dit_internal.time_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.time_embed",
+   "max_abs": 0.003710031509399414,
+   "rel_l2": 0.00031617785107411657,
+   "cos": 0.999999950127222,
+   "ref_abs_max": 7.4911699295043945
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.input_embed",
+   "max_abs": 0.1378021240234375,
+   "rel_l2": 0.00042333660154897276,
+   "cos": 0.9999999116639309,
+   "ref_abs_max": 213.73675537109375
+  },
+  {
+   "check": "dit_internal.input_embed",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.input_embed_uncond",
+   "max_abs": 0.172149658203125,
+   "rel_l2": 0.0004152174589400707,
+   "cos": 0.9999999153502785,
+   "ref_abs_max": 213.76077270507812
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block00",
+   "max_abs": 0.6778831481933594,
+   "rel_l2": 0.003167969750465008,
+   "cos": 0.9999950149752357,
+   "ref_abs_max": 129.542724609375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block01",
+   "max_abs": 1.174081802368164,
+   "rel_l2": 0.005859689219181503,
+   "cos": 0.9999828677658458,
+   "ref_abs_max": 84.47147369384766
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block02",
+   "max_abs": 0.9467859268188477,
+   "rel_l2": 0.0060068778344660794,
+   "cos": 0.999981989855709,
+   "ref_abs_max": 90.54177856445312
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block03",
+   "max_abs": 0.5844893455505371,
+   "rel_l2": 0.0057452804759588715,
+   "cos": 0.9999835240690587,
+   "ref_abs_max": 89.95896911621094
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block04",
+   "max_abs": 1.3575129508972168,
+   "rel_l2": 0.00627075563064253,
+   "cos": 0.9999803689669189,
+   "ref_abs_max": 86.97604370117188
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block05",
+   "max_abs": 1.047459602355957,
+   "rel_l2": 0.006359222075506275,
+   "cos": 0.9999798094804704,
+   "ref_abs_max": 88.65943145751953
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block06",
+   "max_abs": 0.9249829649925232,
+   "rel_l2": 0.006852380590009531,
+   "cos": 0.9999765460947376,
+   "ref_abs_max": 86.29612731933594
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block07",
+   "max_abs": 0.8416252136230469,
+   "rel_l2": 0.007153513236072796,
+   "cos": 0.9999744357057312,
+   "ref_abs_max": 83.05550384521484
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block08",
+   "max_abs": 0.8431942462921143,
+   "rel_l2": 0.00742019989551047,
+   "cos": 0.9999724831885202,
+   "ref_abs_max": 81.62565612792969
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block09",
+   "max_abs": 3.82666015625,
+   "rel_l2": 0.005048661216575996,
+   "cos": 0.9999874226065816,
+   "ref_abs_max": 4483.82666015625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block10",
+   "max_abs": 6.52099609375,
+   "rel_l2": 0.005579496182134816,
+   "cos": 0.9999847924268752,
+   "ref_abs_max": 5134.52099609375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block11",
+   "max_abs": 7.236328125,
+   "rel_l2": 0.006127415882075621,
+   "cos": 0.9999817012354549,
+   "ref_abs_max": 5535.236328125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block12",
+   "max_abs": 5.88037109375,
+   "rel_l2": 0.006553715565780353,
+   "cos": 0.999978881055889,
+   "ref_abs_max": 6009.88037109375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block13",
+   "max_abs": 6.93359375,
+   "rel_l2": 0.007419642894166116,
+   "cos": 0.9999731415206844,
+   "ref_abs_max": 6389.72998046875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block14",
+   "max_abs": 8.65576171875,
+   "rel_l2": 0.007103906460391677,
+   "cos": 0.9999752932517384,
+   "ref_abs_max": 7039.97119140625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block15",
+   "max_abs": 10.62890625,
+   "rel_l2": 0.0121782741409638,
+   "cos": 0.9999263117387659,
+   "ref_abs_max": 7258.62890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block16",
+   "max_abs": 13.2451171875,
+   "rel_l2": 0.012249283424067196,
+   "cos": 0.9999255639717893,
+   "ref_abs_max": 8389.2451171875
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block17",
+   "max_abs": 12.5712890625,
+   "rel_l2": 0.020732424320668543,
+   "cos": 0.9997858037405526,
+   "ref_abs_max": 9140.5712890625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block18",
+   "max_abs": 13.623046875,
+   "rel_l2": 0.023692698277794955,
+   "cos": 0.9997198686928912,
+   "ref_abs_max": 9077.3271484375
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block19",
+   "max_abs": 17.0830078125,
+   "rel_l2": 0.03649000990229579,
+   "cos": 0.9993341399813777,
+   "ref_abs_max": 8929.0830078125
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block20",
+   "max_abs": 16.541015625,
+   "rel_l2": 0.04364720260812376,
+   "cos": 0.9990470077136705,
+   "ref_abs_max": 8648.541015625
+  },
+  {
+   "check": "dit_internal.block",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.block21",
+   "max_abs": 15.6806640625,
+   "rel_l2": 0.04577995257992445,
+   "cos": 0.9989515816929693,
+   "ref_abs_max": 8359.6806640625
+  },
+  {
+   "check": "dit_internal.norm_out",
+   "case": "zh-short",
+   "tensor": "c0.dit_internal.s16.norm_out",
+   "max_abs": 1.2746458053588867,
+   "rel_l2": 0.03516467202088208,
+   "cos": 0.9993815353452514,
+   "ref_abs_max": 19.4317626953125
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s17.out_cond",
+   "max_abs": 1.2876746654510498,
+   "rel_l2": 0.01640716740450063,
+   "cos": 0.9998653993067652,
+   "ref_abs_max": 14.72132396697998
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s17.out_uncond",
+   "max_abs": 1.0993523597717285,
+   "rel_l2": 0.017051949307532215,
+   "cos": 0.9998546056947131,
+   "ref_abs_max": 15.732440948486328
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s17.v",
+   "max_abs": 2.507446050643921,
+   "rel_l2": 0.022020242438111064,
+   "cos": 0.9997576238461293,
+   "ref_abs_max": 19.401060104370117
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s17.x_next",
+   "max_abs": 0.09334492683410645,
+   "rel_l2": 0.0019462298383538322,
+   "cos": 0.9999981514774166,
+   "ref_abs_max": 8.592529296875
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s18.out_cond",
+   "max_abs": 1.5151481628417969,
+   "rel_l2": 0.01701414866207916,
+   "cos": 0.9998552939522565,
+   "ref_abs_max": 14.727310180664062
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s18.out_uncond",
+   "max_abs": 1.2689142227172852,
+   "rel_l2": 0.0176707100120111,
+   "cos": 0.9998440079664557,
+   "ref_abs_max": 16.07522201538086
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s18.v",
+   "max_abs": 2.943484306335449,
+   "rel_l2": 0.023260536055756537,
+   "cos": 0.9997295104056837,
+   "ref_abs_max": 20.02893829345703
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s18.x_next",
+   "max_abs": 0.11336064338684082,
+   "rel_l2": 0.001984454903966181,
+   "cos": 0.9999980524612992,
+   "ref_abs_max": 9.297378540039062
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s19.out_cond",
+   "max_abs": 1.710949420928955,
+   "rel_l2": 0.017586258736200087,
+   "cos": 0.9998453499101836,
+   "ref_abs_max": 14.728663444519043
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s19.out_uncond",
+   "max_abs": 1.4554800987243652,
+   "rel_l2": 0.018076937622138953,
+   "cos": 0.9998366233713015,
+   "ref_abs_max": 16.15635871887207
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s19.v",
+   "max_abs": 3.2761733531951904,
+   "rel_l2": 0.024206893890880873,
+   "cos": 0.999707130025967,
+   "ref_abs_max": 21.30234146118164
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s19.x_next",
+   "max_abs": 0.1313333511352539,
+   "rel_l2": 0.0020226695255870365,
+   "cos": 0.9999979646028649,
+   "ref_abs_max": 10.039628028869629
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s20.out_cond",
+   "max_abs": 1.9076809883117676,
+   "rel_l2": 0.01819158616126489,
+   "cos": 0.9998345208158026,
+   "ref_abs_max": 14.734848976135254
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s20.out_uncond",
+   "max_abs": 1.68678617477417,
+   "rel_l2": 0.018622774284837162,
+   "cos": 0.9998265875444721,
+   "ref_abs_max": 15.872843742370605
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s20.v",
+   "max_abs": 3.488542318344116,
+   "rel_l2": 0.025496126895481364,
+   "cos": 0.9996749495054996,
+   "ref_abs_max": 22.30112648010254
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s20.x_next",
+   "max_abs": 0.146040678024292,
+   "rel_l2": 0.002081811761375619,
+   "cos": 0.99999783423837,
+   "ref_abs_max": 10.816488265991211
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s21.out_cond",
+   "max_abs": 2.035189628601074,
+   "rel_l2": 0.018831346622488455,
+   "cos": 0.9998226745627401,
+   "ref_abs_max": 14.74126148223877
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s21.out_uncond",
+   "max_abs": 1.8684253692626953,
+   "rel_l2": 0.019261442488796746,
+   "cos": 0.9998145221586231,
+   "ref_abs_max": 15.325575828552246
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s21.v",
+   "max_abs": 3.6960113048553467,
+   "rel_l2": 0.02695326890310239,
+   "cos": 0.9996367797018055,
+   "ref_abs_max": 23.350547790527344
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s21.x_next",
+   "max_abs": 0.15911483764648438,
+   "rel_l2": 0.002203796704642091,
+   "cos": 0.9999976494525471,
+   "ref_abs_max": 11.62850570678711
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s22.out_cond",
+   "max_abs": 2.1091461181640625,
+   "rel_l2": 0.019494202258431074,
+   "cos": 0.9998099979318751,
+   "ref_abs_max": 14.742776870727539
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s22.out_uncond",
+   "max_abs": 1.9453835487365723,
+   "rel_l2": 0.01988731907895713,
+   "cos": 0.999802511963007,
+   "ref_abs_max": 16.497053146362305
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s22.v",
+   "max_abs": 3.838716506958008,
+   "rel_l2": 0.028305262411493688,
+   "cos": 0.9995994649089474,
+   "ref_abs_max": 24.362485885620117
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s22.x_next",
+   "max_abs": 0.16653084754943848,
+   "rel_l2": 0.002273850048231535,
+   "cos": 0.9999975810651233,
+   "ref_abs_max": 12.472559928894043
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s23.out_cond",
+   "max_abs": 2.114999771118164,
+   "rel_l2": 0.020184626942505796,
+   "cos": 0.9997962960971152,
+   "ref_abs_max": 14.73961353302002
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s23.out_uncond",
+   "max_abs": 1.9448785781860352,
+   "rel_l2": 0.020444311788589575,
+   "cos": 0.9997912183748374,
+   "ref_abs_max": 17.18830108642578
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s23.v",
+   "max_abs": 3.7624974250793457,
+   "rel_l2": 0.029224685644162574,
+   "cos": 0.9995729049941791,
+   "ref_abs_max": 24.57427215576172
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s23.x_next",
+   "max_abs": 0.16979622840881348,
+   "rel_l2": 0.0021871419260400676,
+   "cos": 0.9999976093452612,
+   "ref_abs_max": 13.436013221740723
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s24.out_cond",
+   "max_abs": 2.0953636169433594,
+   "rel_l2": 0.02093091700400679,
+   "cos": 0.9997809345608399,
+   "ref_abs_max": 14.724035263061523
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s24.out_uncond",
+   "max_abs": 1.8776726722717285,
+   "rel_l2": 0.021064256428701147,
+   "cos": 0.9997781746911034,
+   "ref_abs_max": 18.279447555541992
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s24.v",
+   "max_abs": 3.6279685497283936,
+   "rel_l2": 0.029706415293276577,
+   "cos": 0.9995587776562209,
+   "ref_abs_max": 24.968791961669922
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s24.x_next",
+   "max_abs": 0.16745877265930176,
+   "rel_l2": 0.002163042658578393,
+   "cos": 0.9999976708537615,
+   "ref_abs_max": 14.524980545043945
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s25.out_cond",
+   "max_abs": 2.039267063140869,
+   "rel_l2": 0.021860558713500504,
+   "cos": 0.9997610304251664,
+   "ref_abs_max": 14.693924903869629
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s25.out_uncond",
+   "max_abs": 1.7373833656311035,
+   "rel_l2": 0.021816409448380803,
+   "cos": 0.9997621439194988,
+   "ref_abs_max": 18.803993225097656
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s25.v",
+   "max_abs": 3.8695101737976074,
+   "rel_l2": 0.030025149415680203,
+   "cos": 0.9995492878364827,
+   "ref_abs_max": 24.962934494018555
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s25.x_next",
+   "max_abs": 0.17844271659851074,
+   "rel_l2": 0.002149385297887059,
+   "cos": 0.9999977282337624,
+   "ref_abs_max": 15.560613632202148
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s26.out_cond",
+   "max_abs": 1.939216136932373,
+   "rel_l2": 0.023119202638228458,
+   "cos": 0.9997327172380087,
+   "ref_abs_max": 14.650205612182617
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s26.out_uncond",
+   "max_abs": 1.5399112701416016,
+   "rel_l2": 0.02288073809130345,
+   "cos": 0.9997382835056066,
+   "ref_abs_max": 18.695554733276367
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s26.v",
+   "max_abs": 4.437115669250488,
+   "rel_l2": 0.03060435800879163,
+   "cos": 0.999531750422239,
+   "ref_abs_max": 24.000106811523438
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s26.x_next",
+   "max_abs": 0.21048760414123535,
+   "rel_l2": 0.0021412608009781235,
+   "cos": 0.9999977114526896,
+   "ref_abs_max": 16.512948989868164
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s27.out_cond",
+   "max_abs": 2.0445547103881836,
+   "rel_l2": 0.024885754951417434,
+   "cos": 0.9996903111310341,
+   "ref_abs_max": 14.558768272399902
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s27.out_uncond",
+   "max_abs": 1.891806960105896,
+   "rel_l2": 0.024656838044009876,
+   "cos": 0.9996960200179509,
+   "ref_abs_max": 18.319520950317383
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s27.v",
+   "max_abs": 4.754794120788574,
+   "rel_l2": 0.03212037174699145,
+   "cos": 0.9994841582238357,
+   "ref_abs_max": 22.375934600830078
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s27.x_next",
+   "max_abs": 0.22785019874572754,
+   "rel_l2": 0.0022272632659867063,
+   "cos": 0.999997519761216,
+   "ref_abs_max": 17.365562438964844
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s28.out_cond",
+   "max_abs": 2.297000288963318,
+   "rel_l2": 0.02737416680022017,
+   "cos": 0.9996252961342036,
+   "ref_abs_max": 14.912757873535156
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s28.out_uncond",
+   "max_abs": 2.1028655767440796,
+   "rel_l2": 0.02733410811221263,
+   "cos": 0.9996263579580041,
+   "ref_abs_max": 18.248647689819336
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s28.v",
+   "max_abs": 5.038435935974121,
+   "rel_l2": 0.034519163284010584,
+   "cos": 0.9994043177446843,
+   "ref_abs_max": 23.06938362121582
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s28.x_next",
+   "max_abs": 0.2446131706237793,
+   "rel_l2": 0.002399163982922334,
+   "cos": 0.9999971228893221,
+   "ref_abs_max": 18.12447738647461
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s29.out_cond",
+   "max_abs": 2.95944082736969,
+   "rel_l2": 0.03076659251176802,
+   "cos": 0.9995266756211526,
+   "ref_abs_max": 16.342004776000977
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s29.out_uncond",
+   "max_abs": 2.3241414427757263,
+   "rel_l2": 0.03094181052239066,
+   "cos": 0.9995211908827667,
+   "ref_abs_max": 18.95293426513672
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s29.v",
+   "max_abs": 9.093358993530273,
+   "rel_l2": 0.037637753939538235,
+   "cos": 0.9992918879678145,
+   "ref_abs_max": 24.285917282104492
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s29.x_next",
+   "max_abs": 0.44097042083740234,
+   "rel_l2": 0.0026428408612355126,
+   "cos": 0.9999965315025966,
+   "ref_abs_max": 18.834564208984375
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s30.out_cond",
+   "max_abs": 2.8637404441833496,
+   "rel_l2": 0.03465313496316797,
+   "cos": 0.9993994054684862,
+   "ref_abs_max": 18.370431900024414
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s30.out_uncond",
+   "max_abs": 3.215249180793762,
+   "rel_l2": 0.03524772193702251,
+   "cos": 0.999378615021741,
+   "ref_abs_max": 18.844202041625977
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s30.v",
+   "max_abs": 8.31934642791748,
+   "rel_l2": 0.04141503697393735,
+   "cos": 0.9991421173169471,
+   "ref_abs_max": 27.202465057373047
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s30.x_next",
+   "max_abs": 0.40660572052001953,
+   "rel_l2": 0.0029380841982578477,
+   "cos": 0.999995809049903,
+   "ref_abs_max": 19.698781967163086
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s31.out_cond",
+   "max_abs": 3.3726953268051147,
+   "rel_l2": 0.035287408964612105,
+   "cos": 0.9993772720313339,
+   "ref_abs_max": 19.162151336669922
+  },
+  {
+   "check": "dit.out",
+   "case": "zh-short",
+   "tensor": "c0.dit.s31.out_uncond",
+   "max_abs": 3.371359169483185,
+   "rel_l2": 0.034875640157063154,
+   "cos": 0.9993916752898068,
+   "ref_abs_max": 17.46167755126953
+  },
+  {
+   "check": "dit.v",
+   "case": "zh-short",
+   "tensor": "c0.dit.s31.v",
+   "max_abs": 6.64128303527832,
+   "rel_l2": 0.043535421001192134,
+   "cos": 0.999052124281881,
+   "ref_abs_max": 30.128416061401367
+  },
+  {
+   "check": "dit.x_next",
+   "case": "zh-short",
+   "tensor": "c0.dit.s31.x_next",
+   "max_abs": 0.17759275436401367,
+   "rel_l2": 0.002757499267030791,
+   "cos": 0.9999962287082791,
+   "ref_abs_max": 12.95133113861084
+  },
+  {
+   "check": "plan.t",
+   "case": "zh-short",
+   "tensor": "c0.plan.t",
+   "max_abs": 0.00048828125,
+   "rel_l2": 0.0004332562461115098,
+   "cos": 0.9999999077730573,
+   "ref_abs_max": 1.0
+  },
+  {
+   "check": "mel_out.free_running",
+   "case": "zh-short",
+   "tensor": "c0.mel_out",
+   "max_abs": 5.037211656570435,
+   "rel_l2": 0.09762717217314283,
+   "cos": 0.9952232646617822,
+   "ref_abs_max": 12.95133113861084
+  },
+  {
+   "check": "final.free_running",
+   "case": "zh-short",
+   "tensor": "final.wav",
+   "max_abs": 1.5369853973388672,
+   "rel_l2": 0.7836410775566367,
+   "cos": 0.6965805304397249,
+   "ref_abs_max": 1.2504521608352661
+  }
+ ]
+}

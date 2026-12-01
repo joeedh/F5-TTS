@@ -6,15 +6,14 @@
 import * as ort from "onnxruntime-web/webgpu";
 import { parseWav } from "../../src/audio/wav";
 import { TTS, type GenerateRequest, type Settings } from "../../src/pipeline";
-import { compare, httpReader, loadCase, loadTolerances, report, type Result } from "../parity";
+import { compare, loadCase, loadTolerances, report, type Result } from "../parity";
+import { readers, type VariantRun } from "../parity/variant";
 
-export interface FinalRunOptions {
+export interface FinalRunOptions extends VariantRun {
   caseName: string;
   ditBase: string;
   stepFile?: string;
   vocoderUrl: string;
-  /** A weight variant's folder, used instead of ditBase, stepFile and vocoderUrl. */
-  variantUrl?: string;
   apiChecks?: boolean;
 }
 
@@ -69,9 +68,9 @@ async function runApiChecks(
 }
 
 export async function runFinal(options: FinalRunOptions) {
-  const read = httpReader("/testdata/webgpu");
-  const golden = await loadCase(read, options.caseName);
-  const tolerances = await loadTolerances(read);
+  const read = readers(options);
+  const golden = await loadCase(read.golden, options.caseName);
+  const tolerances = await loadTolerances(read.tolerances);
   const man = golden.manifest as unknown as {
     input: { ref_text: string; gen_text: string };
     settings: Record<string, number | null>;
@@ -97,7 +96,7 @@ export async function runFinal(options: FinalRunOptions) {
         vocoder: { url: options.vocoderUrl },
       };
   const tts = await TTS.create({ ...models, vocabUrl: "/vocab/vocab.txt" });
-  const wavBuf = await fetch(`/testdata/webgpu/${options.caseName}/input.wav`).then((r) => r.arrayBuffer());
+  const wavBuf = await read.golden(`${options.caseName}/input.wav`);
   const request: GenerateRequest = {
     refAudio: parseWav(wavBuf),
     refText: man.input.ref_text,
